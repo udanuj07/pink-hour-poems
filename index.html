@@ -356,16 +356,20 @@ Dreamy:[
 ["City of Dreams",AL,"Dreamy tune",190,B3,"3/36","City of dreams (Antti Luode).mp3"]]};
 // Files that are not mp3 already have an mp3 copy, which plays on every phone.
 const enc=f=>encodeURIComponent(f.replace(/ /g,'_')).replace(/[()]/g,c=>c==='('?'%28':'%29');
-const path=(d,f)=>/mp3$/.test(f)?d+'/'+enc(f):'transcoded/'+d+'/'+enc(f)+'/'+enc(f)+'.mp3';
+// Mp3 files also have a smaller ogg copy, used where the browser can play it, so songs start faster.
+const small=!!document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"');
+const path=(d,f,full)=>/mp3$/.test(f)?small&&!full?'transcoded/'+d+'/'+enc(f)+'/'+enc(f)+'.ogg':d+'/'+enc(f):'transcoded/'+d+'/'+enc(f)+'/'+enc(f)+'.mp3';
 const au=$('au'),clock=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');let songMood='',si=0;
 function load(i,go){const L=SONGS[songMood];si=(i+L.length)%L.length;const [n,by,k,len,,d,f]=L[si];
  $('sErr').hidden=true;$('sName').textContent=n;$('sBy').textContent=by+' · '+k;$('tA').textContent='0:00';$('tB').textContent=clock(len);$('seek').value=0;
- au.src='https://upload.wikimedia.org/wikipedia/commons/'+path(d,f);
+ au.src='https://upload.wikimedia.org/wikipedia/commons/'+path(d,f);full=false;
  [...$('sList').children].forEach((b,j)=>{b.setAttribute('aria-current',j===si);if(j===si)$('sList').scrollTop=b.offsetTop-$('sList').offsetTop-60});if(go)playSong()}
-let want=false;
+let want=false,full=false;
 function playSong(){if(on)toggle();want=true;au.volume=st.vol/100;$('barName').textContent='Loading…';
  au.play().then(()=>{want=false;labels()},e=>{if(e.name==='NotAllowedError'){want=false;labels()}else if(e.name!=='AbortError')noSong()})}
-function noSong(){if(!want)return;want=false;$('sErr').hidden=false;$('sErr').textContent='This song cannot load here, so a soft melody for your mood is playing instead.';if(!on)toggle();labels()}
+function noSong(){if(!want)return;const [,,,,,d,f]=SONGS[songMood][si];
+ if(small&&!full&&/mp3$/.test(f)){full=true;au.src='https://upload.wikimedia.org/wikipedia/commons/'+path(d,f,true);playSong();return}
+ want=false;$('sErr').hidden=false;$('sErr').textContent='This song cannot load here, so a soft melody for your mood is playing instead.';if(!on)toggle();labels()}
 function songs(){if(songMood===st.mood)return;const was=!au.paused||on;if(on)toggle();songMood=st.mood;
  $('songText').textContent='You feel '+st.mood.toLowerCase()+'. Press play and the songs run one after another, right here on this page. Pick another mood and they change.';
  $('sList').replaceChildren(...SONGS[songMood].map(([n,by,k,len],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n+' · '+k+' · '+clock(len);b.onclick=()=>load(i,true);return b}));load(0,was);labels()}
@@ -376,7 +380,7 @@ function labels(){const go=on||!au.paused;$('sPlay').textContent=$('barPlay').te
  if(!on)$('tA').textContent=wait?'Loading…':clock(au.currentTime)}
 $('barMood').innerHTML=Object.keys(MOOD).map(k=>`<option>${k}</option>`).join('');$('barMood').onchange=e=>{st.mood=e.target.value;st.q=Math.random()*3|0;newPoem();show()};
 $('sPrev').onclick=()=>load(si-1,true);$('sNext').onclick=()=>load(si+1,true);au.onended=()=>load(si+1,true);
-au.onplay=au.onpause=au.onplaying=au.onwaiting=au.oncanplay=labels;au.onerror=()=>{if(want)noSong()};
+au.onplay=au.onpause=au.onplaying=au.onwaiting=au.oncanplay=labels;
 const len=()=>isFinite(au.duration)&&au.duration||SONGS[songMood][si][3];
 au.ontimeupdate=()=>{$('tA').textContent=clock(au.currentTime);$('seek').value=au.currentTime/len()*1000};
 $('seek').oninput=e=>{if(au.readyState)au.currentTime=e.target.value/1000*len()};
