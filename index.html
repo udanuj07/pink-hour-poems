@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pink hour poems</title>
-<meta name="claude:search" content="A poetry website that writes a poem, a quote and soft music to match a mood, a profession and a kind of love. Visitors pick the three, add a name, play the music, copy the poem and keep favourites. Korean-inspired sky blue and pink scene with a tiled-roof lakeside pavilion, paper lanterns, cherry blossom and magpie. Also known as a mood poem generator or love quotes site.">
+<meta name="claude:search" content="A poetry website that writes a poem, a quote and soft music to match a mood, a profession and a kind of love. It also has thousands of Hinglish quotes and a Spotify player with a Hindi playlist for each mood. Visitors pick the three, add a name, play the music, copy the poem and keep favourites. Korean-inspired sky blue and pink scene with a tiled-roof lakeside pavilion, paper lanterns, cherry blossom and magpie. Also known as a mood poem generator or love quotes site.">
 <meta name="description" content="Pick your mood, your work and your kind of love. Get a poem, a quote and music to match.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
@@ -42,7 +42,7 @@ nav a{padding:9px 0;text-underline-offset:5px}
 @media(max-width:700px){.hero{display:flex;flex-direction:column-reverse}.hero svg{height:350px}.say{position:static;padding:28px 16px 0;width:auto}nav b{width:100%}}
 @keyframes f{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(-240px,680px) rotate(400deg)}}
 </style>
-<nav><b>Pink hour</b><a href="#make">Your poem</a><a href="#quotes">Quotes</a><a href="#kept">Favourites</a></nav>
+<nav><b>Pink hour</b><a href="#make">Your poem</a><a href="#songs">Hindi songs</a><a href="#hinglish">Hinglish</a><a href="#quotes">Quotes</a><a href="#kept">Favourites</a></nav>
 <header class="hero" id="hero">
 <svg viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--s1,#86d0f5)"/><stop offset="1" stop-color="var(--s2,#ffc2d6)"/></linearGradient>
@@ -75,7 +75,7 @@ nav a{padding:9px 0;text-underline-offset:5px}
 <path fill="#c9184a" d="M906 484l30-6 5 20-30 6z"/><path fill="#fff5f8" d="M909 481l28-6 4 18-28 6z"/>
 <g id="petals"></g>
 </svg>
-<div class="say"><h1>A poem for the way you feel today</h1><p>Choose your mood, your work and your kind of love. The words and the music follow.</p><button class="main" id="heroPlay" type="button">Play the music</button></div>
+<div class="say"><h1>A poem for the way you feel today</h1><p>Choose your mood, your work and your kind of love. The words and the music follow.</p><button class="main" id="heroPlay" type="button">Play the music</button> <a class="hs" href="#songs">Hindi songs</a></div>
 </header>
 <div class="silk"></div>
 
@@ -117,6 +117,28 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 </div></section>
 
 <style>
+.hs{display:inline-block;padding:9px 22px;margin:8px 0 0 6px;border:1.5px solid #560d33;border-radius:99px;text-decoration:none;font-weight:700}
+#songs{background:var(--deep)}
+#songs .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px 48px;align-items:center}
+#songs p{margin:14px 0 20px}#songs iframe{display:block;width:100%;height:352px;border:0;border-radius:12px}
+#songs small{display:block;font-size:14px;margin-top:16px}
+#songs a{display:inline-block;padding:9px 20px;border-radius:99px;background:var(--hot);color:var(--on);text-decoration:none}
+@media(max-width:760px){#songs .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="songs"><div class="in">
+<div><h2>Hindi songs for your mood</h2><p id="songText" aria-live="polite"></p><a id="songLink" target="_blank" rel="noopener" href="https://open.spotify.com">Open in Spotify</a><small>Songs play through Spotify. Log in to Spotify to hear them in full.</small></div>
+<div id="songBox"></div>
+</div></section>
+<style>
+#hing{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:26px 0}
+#hing button{border:0;border-radius:6px;background:var(--card);padding:24px;text-align:start;font-size:19px;line-height:1.5;display:flex;flex-direction:column;justify-content:space-between;gap:16px;white-space:pre-line}
+#hing button:nth-child(4n+2){background:var(--deep)}#hing small{font-size:14px}
+</style>
+<section class="band" id="hinglish"><div class="in">
+<h2>Hinglish quotes, dil se</h2><p id="hingText" style="margin-top:14px;max-width:62ch"></p>
+<div id="hing"></div><div class="row"><button class="main" id="hingMore" type="button">Aur dikhao</button><button id="hingNew" type="button">Naye quotes</button></div>
+</div></section>
+<style>
 #quotes{background:#c9184a;color:#fff}
 #quotes ul{list-style:none;padding:0;margin:30px 0 0;columns:2 380px;column-gap:56px}
 #quotes li{break-inside:avoid;padding:0 0 26px;font-size:20px;line-height:1.45}
@@ -129,7 +151,7 @@ footer{background:#560d33;color:#ffe3ec}
 <section class="band" id="kept"><div class="in"><h2>Your favourites</h2><p id="none" style="margin-top:14px">Nothing kept yet. Press “Keep it” beside a poem and it will wait for you here, in this browser.</p><div id="keptList"></div></div></section>
 </main>
 <div class="silk"></div>
-<footer class="band"><div class="in"><h2>Pink hour</h2><p style="margin-top:12px;max-width:60ch">Every poem and quote here was written for this site by Claude. The music is composed live in your browser, so it is never quite the same twice.</p></div></footer>
+<footer class="band"><div class="in"><h2>Pink hour</h2><p style="margin-top:12px;max-width:60ch">Every poem and quote here was written for this site by Ud. The music is composed live in your browser, so it is never quite the same twice. The Hindi songs belong to their artists and play through Spotify.</p></div></footer>
 
 <script>
 {
@@ -181,10 +203,14 @@ Student:[`Your books lie open like warm wings,
 your tea goes cold, your lamp burns on.
 One day you'll turn and see the hill
 you climbed a page at a time is gone.`,'sine',.01,1,'music box'],
-'Doctor or nurse':[`You walk the ward when towns are sleeping,
+Doctor:[`You carry other people's worry
+in the pocket of your coat,
+and turn the hardest words you know
+into a calm and careful note.`,'sine',.12,2,'soft organ'],
+Nurse:[`You walk the ward when towns are sleeping,
 steady hands and tired feet,
 and someone breathes a little easier
-for the kindness that they meet.`,'sine',.12,2,'soft organ'],
+for the kindness that they meet.`,'sine',.05,1.8,'glass bells'],
 Engineer:[`You draw a line, and then a bridge,
 and strangers cross and never know
 that someone lay awake with numbers
@@ -239,9 +265,54 @@ elbows, stories, one more chair.
 If anybody asks what love is,
 point, and say it's sitting there.`,[0,2,3,2,0,2,3,2]]};
 
+// Spotify playlist for each mood: [playlist id, playlist name]. Swap an id to change the songs.
+const SONGS={Happy:['37i9dQZF1DX0XUfTFmNBRM','Hot Hits Hindi'],Calm:['37i9dQZF1DX3AQIJcCkXwU','Indian Chill'],Romantic:['37i9dQZF1DXdpQPPZq3F7n','Bollywood Mush'],
+Sad:['37i9dQZF1DXdFesNN9TzXT','Sad Hindi Melodies'],Hopeful:['379Ebx2QsMxBBjpjkUfhue','Bollywood Morning vibes'],Dreamy:['37i9dQZF1DWX3SoTqhs2rq','1 AM Feels Hindi']};
+let songMood='';
+function songs(){if(songMood===st.mood)return;songMood=st.mood;const [id,n]=SONGS[st.mood];
+ $('songText').textContent='You feel '+st.mood.toLowerCase()+', so here is “'+n+'”. Change your mood above and the songs change too.';
+ $('songLink').href='https://open.spotify.com/playlist/'+id;
+ const f=document.createElement('iframe');f.title='Spotify player: '+n;f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';f.loading='lazy';f.src='https://open.spotify.com/embed/playlist/'+id;$('songBox').replaceChildren(f)}
+document.addEventListener('securitypolicyviolation',e=>{if(/frame/.test(e.effectiveDirective))$('songBox').textContent='The Spotify player cannot load in this preview. Use the button to open the songs.'});
+// Pause the site's own melody when someone starts using the Spotify player.
+addEventListener('blur',()=>setTimeout(()=>{if(on&&document.activeElement?.tagName==='IFRAME')toggle()}));
+
+// Hinglish quotes: one opening + one middle + one ending. 30 x 17 x 17 x 6 moods = 52,020 quotes.
+const OPEN=["Khidki pe baarish hai", "Chai abhi garam hai", "Raat thodi lambi hai", "Chaand aaj paas hai", "Sheher so raha hai", "Hawa mein khushboo hai", "Subah abhi nayi hai", "Raasta khaali hai", "Phone silent pe hai", "Chhat pe sitaare hain", "Shaam gulaabi hai", "Purana gaana baj raha hai", "Train late hai", "Sadak geeli hai", "Diya abhi jal raha hai", "Dhoop halki si hai", "Parde hil rahe hain", "Coffee aadhi bachi hai", "Gali mein sannata hai", "Samandar shaant hai", "Baadal ghar laut rahe hain", "Kitaab khuli padi hai", "Mausam badal raha hai", "Aangan mein phool gire hain", "Ghadi dheere chal rahi hai", "Patang abhi hawa mein hai", "Deewar pe purani tasveer hai", "Pehli thand aayi hai", "Lamp ki roshni kam hai", "Sunday ki dopahar hai"];
+const HING={"Happy": [["Dil bina wajah naach raha hai", "Aaj hassi free mein mil rahi hai", "Chhoti khushi ne bada kaam kiya", "Mood ekdum first class hai", "Zindagi ne aaj high five diya", "Gham ko aaj chhutti de di", "Doston ki awaaz hi party hai", "Aaj har signal green lagta hai", "Muskaan ne makeup ka kaam kar diya", "Khushi ne location bhej di hai", "Dil ka battery full charge hai", "Aaj toh pareshani bhi has padi", "Yaadein bhi aaj meethi hain", "Pairon ko apna gaana mil gaya", "Aaj aaina bhi khush lagta hai", "Bachpan ne phir se awaaz di", "Thodi si masti toh banti hai"],
+["Khush raho, reason baad mein dhoondh lena.", "Jo pal haath mein hai, wahi jackpot hai.", "Hass lo, yeh EMI pe nahi milta.", "Khushi baanto, stock kabhi khatam nahi hoga.", "Aaj ka din screenshot lene layak hai.", "Zindagi chhoti hai, dessert pehle khao.", "Good vibes ka koi expiry date nahi.", "Apni khushi ka remote apne paas rakho.", "Dil halka ho toh sab raaste aasaan hain.", "Kal ki tension kal ke naam.", "Jahan apne hain, wahin celebration hai.", "Khul ke jiyo, log toh waise bhi bolenge.", "Smile karo, camera zaroori nahi.", "Yehi chhote pal badi kahani bante hain.", "Khushi perfect nahi, bas present hoti hai.", "Aaj ke liye itna hi kaafi hai.", "Dance karo, steps kisne dekhe hain."]],
+"Calm": [["Mann ne aaj shor band kar diya", "Saans dheere dheere ghar laut rahi hai", "Kisi baat ki jaldi nahi hai", "Khamoshi bhi achhi company hai", "Dil ne notifications off kar diye", "Sab kuch apni jagah pe hai", "Aaj kuch prove nahi karna", "Sukoon bagal mein baitha hai", "Soch ne bhi aaj aaram kiya", "Waqt ko bhi thodi neend aayi", "Aankhon ko raahat mil gayi", "Andar ka mausam saaf hai", "Dheere chalna bhi chalna hai", "Aaj sawaal kam hain", "Mann paani jaisa thehra hai", "Akele hain par adhoore nahi", "Bas hona hi kaafi lagta hai"],
+["Sukoon mehenga nahi, bas rare hai.", "Thoda rukna bhi progress hai.", "Jo apna hai, woh bhaagega nahi.", "Shaanti bhi ek jawaab hai.", "Har baat pe react karna zaroori nahi.", "Gehri saans lo, sab ho jayega.", "Peace mile toh reply late chalega.", "Dheeme logon ki bhi manzil hoti hai.", "Aaj khud ke saath baitho.", "Jitna chhodoge, utna halka lagega.", "Kam bolo, zyada mehsoos karo.", "Mann saaf ho toh ghar bada lagta hai.", "Sab kuch control karna tumhara kaam nahi.", "Khud ko time dena selfish nahi hai.", "Nadi kabhi hurry mein nahi hoti.", "Aaram bhi ek zaroori kaam hai.", "Yahi pal hai, isi mein raho."]],
+"Romantic": [["Tumhara naam phir yaad aaya", "Dil ne tumhari taraf turn liya", "Tumhari hassi ringtone ban gayi", "Baaton mein tum hi tum ho", "Do cup hain, ek tumhara hai", "Meri playlist mein bas tum ho", "Aankhon ne sab keh diya", "Tum saath ho toh traffic bhi pyaara hai", "Tumhara ek text kaafi hai", "Dil ka network sirf tumse judta hai", "Haath thaama toh waqt ruk gaya", "Tumse milke poetry samajh aayi", "Tumhari khushboo abhi yahin hai", "Har gaana tumpe likha lagta hai", "Tum dekho toh din ban jata hai", "Humari khamoshi bhi baatein karti hai", "Dil ne permission bhi nahi maangi"],
+["Tum ho toh sab theek lagta hai.", "Ishq hai, isme logic mat dhoondho.", "Bas aise hi paas rehna.", "Mera sukoon tumhare address pe rehta hai.", "Forever chhota lagta hai tumhare saath.", "Pyaar bada nahi, roz ka hona chahiye.", "Tum mile toh dua ka reply aaya.", "Mera ghar koi jagah nahi, tum ho.", "Dil diya hai, return policy nahi hai.", "Tumse shuru, tumpe hi khatam.", "Thoda sa tum, aur poora main.", "Ek zindagi kam padegi shaayad.", "Mujhe bas tumhara time chahiye.", "Tum meri favourite aadat ho.", "Pyaar wahi jo thakan mein bhi muskuraye.", "Tum haan bolo, baaki hum sambhaal lenge.", "Saath chalo, map ki zaroorat nahi."]],
+"Sad": [["Kuch baatein reh gayi hain", "Dil aaj thoda bhaari hai", "Yaadon ne phir darwaza khatkhataya", "Hassi bahar hai, baarish andar", "Typing dikha, message nahi aaya", "Kuch log sirf photos mein bache hain", "Aankhon ne sach bol diya", "Bheed mein bhi khaali sa lagta hai", "Purani chat phir khul gayi", "Woh jagah abhi bhi wahi hai", "Aaj strong banne ka mann nahi", "Kuch sawaal bina jawaab ke so gaye", "Naam aaya toh awaaz ruk gayi", "Takiye ko sab pata hai", "Jo gaya, thoda saath le gaya", "Theek hoon bolna aadat ban gayi", "Dil ko closure nahi mila"],
+["Ro lo, aansu bhi thak ke so jaate hain.", "Yeh raat bhi guzar jayegi.", "Toota dil bhi dhadakna nahi bhoolta.", "Heal hona slow hai, par hota hai.", "Kisi apne ko call kar lo.", "Dard temporary guest hai, maalik nahi.", "Aaj bas saans lena bhi kaafi hai.", "Tum akele nahi ho is raat mein.", "Jo mehsoos karta hai, woh kamzor nahi.", "Waqt lagega, aur woh theek hai.", "Apne dil se thoda pyaar se baat karo.", "Subah tumhara intezaar kar rahi hai.", "Kuch kahaniyan adhoori bhi khoobsurat hain.", "Bojh baant lo, halka ho jayega.", "Har patjhad ke baad patte aate hain.", "Khud ko maaf karna bhi zaroori hai.", "Thoda rest karo, haar nahi maani hai."]],
+"Hopeful": [["Umeed ne phir se knock kiya", "Ek chhota sapna jaag gaya", "Kal ka page abhi blank hai", "Andhera bhi ab thak gaya hai", "Beej ne mitti se baat kar li", "Dil bola ek aur try karte hain", "Girna hua, rukna nahi hua", "Raasta mushkil hai, band nahi", "Mehnat chup hai par chal rahi hai", "Naya chapter load ho raha hai", "Himmat ne jootey pehen liye", "Door ek light dikh rahi hai", "Haar ne bhi kuch sikhaya hai", "Sapne abhi delete nahi hue", "Pankh chhote hain, aasman khula hai", "Kismat ka signal aa raha hai", "Aaj kal se thoda behtar hai"],
+["Tumhara time aayega, tayyaar raho.", "Ek kadam bhi safar ginta hai.", "Slow ho, par shuru toh ho.", "Jo aaj beej hai, kal chhaon dega.", "Khud pe bharosa sabse bada degree hai.", "Suraj ne kabhi apni subah miss nahi ki.", "Sapne dekho, phir alarm lagao.", "Mushkil chapter hai, poori kitaab nahi.", "Haar ek comma hai, full stop nahi.", "Kal abhi bhi tumhari side hai.", "Umeed rakho, jagah ban jayegi.", "Jo ruka nahi, woh pahunch gaya.", "Chhoti jeet bhi jeet hoti hai.", "Manzil ko bhi tumhari talaash hai.", "Phir se shuru karna bhi himmat hai.", "Achha hone mein thoda waqt lagta hai.", "Bas chalte raho, view achha aayega."]],
+"Dreamy": [["Neend ne khwaab ka ticket kaata", "Main baadalon ke beech kahin hoon", "Dil airplane mode pe ud raha hai", "Aadha main yahan, aadha sitaaron mein", "Khwaab ne lift maangi hai", "Chaand ne window seat di", "Khayal bina visa ghoom rahe hain", "Raat ne ek raaz bataya", "Aankhein band hain, duniya khuli hai", "Sapnon ka signal strong hai", "Hawa ne mera naam likha", "Ek toota taara haath aaya", "Mann kaagaz ki naav ban gaya", "Neele aasman mein ek darwaza hai", "Yaadein jugnu ban gayi hain", "Khwaab aur chai dono garam hain", "Waqt pighal ke nadi ban gaya"],
+["Mujhe thodi der wahin rehne do.", "Sach hone se pehle sab khwaab hi hota hai.", "Kho jaana bhi ek raasta hai.", "Zameen wapas aa jayegi, pehle ud lo.", "Sitaaron ko bhi sunne wala chahiye.", "Imagination ka koi rent nahi hota.", "Khwaab dekhne ki umar nahi hoti.", "Aaj reality ko weekend de do.", "Chaand sabka hai, par aaj mera hai.", "Jo dikhta nahi, woh bhi hota hai.", "Kuch raaste sirf neend mein khulte hain.", "Halka raho, udna aasaan hoga.", "Thoda pagalpan sundar lagta hai.", "Kahani khud ko likh rahi hai.", "Khwaab chhota mat rakhna, jagah bahut hai.", "Subah ko bolna thoda late aaye.", "Dil ki duniya ka map nahi hota."]]};
+// Real-life Hinglish quotes, shown first for each mood.
+const REAL={"Happy": ["Maa ka \"khaana kha liya?\" bhi ek I love you hai.", "Salary aayi, dosto ko chai pilayi, bas yahi ameeri hai.", "Purane dost mile toh umar das saal kam ho gayi.", "Papa ne dheere se \"shabaash\" bola, aur din nahi, saal ban gaya.", "Train mein ajnabee ne samosa share kiya, duniya achhi lagne lagi.", "Badi khushiyan calendar pe aati hain, chhoti wali roz ghar aati hain.", "Bachche ki hassi suni, saari meeting bhool gaye.", "Ghar pahunche, maa ne rajma banaya tha. Isse zyada kya chahiye?", "Jis din khud pe has paaye, us din zindagi dost ban gayi.", "Cricket gali ka tha, par khushi world cup wali thi.", "Bina plan ki trip hi sabse zyada yaad rehti hai.", "Khushi dhoondhne nikle the, woh kitchen mein chai bana rahi thi."],
+"Calm": ["Subah ki pehli chai, bina phone ke. Try karna kabhi.", "Har message ka turant jawaab dena zaroori nahi, saans lena zaroori hai.", "Dadi kehti thi, jaldi mein doodh bhi ubal ke gir jata hai.", "Sukoon tab mila jab sabko khush karna chhod diya.", "Balcony, halki hawa, aur koi sawaal nahi. Bas itna hi chahiye.", "Kuch ladaiyan jeetne se zyada chhod dene mein aaram hai.", "Ghar chhota hai, par yahan neend gehri aati hai.", "Sunday ko kuch na karna bhi ek achhi planning hai.", "Paudhon ko paani dete dete, mann bhi hara ho gaya.", "Jo samajhta hai use samjhana nahi padta, jo nahi samajhta use chhod do.", "Raat ko light band karo, aur din ki galtiyan bhi.", "Dheere chalne walon ne hi raaste ke phool dekhe hain."],
+"Romantic": ["Pyaar woh hai jo pooche, \"ghar pahunch gaye?\"", "Tumne last bite mere liye chhoda, dil samajh gaya yeh ishq hai.", "Good morning toh sab bolte hain, tum din bana dete ho.", "Shaadi ki photo purani ho gayi, haath pakadne ka tareeka nahi.", "Ladaai ke baad bhi jo chai bana de, use kabhi mat khona.", "Tumhare saath kirane ki dukaan jaana bhi date lagta hai.", "Pyaar bade gifts mein nahi, helmet pehna dene mein hai.", "Tum thak ke kandhe pe so gaye, aur mera stop nikal gaya. Koi gham nahi.", "Tumhari awaaz sunte hi din bhar ki thakan resign kar deti hai.", "Humne \"I love you\" kam bola, \"khaana garam kar doon?\" zyada.", "Baal safed ho jayenge, par tumhe dekh ke dil wahi first year wala rahega.", "Bheed mein bhi jo tumhe dhoondh le, wahi nazar apni hai."],
+"Sad": ["Unka number abhi bhi saved hai, bas call ka haq nahi raha.", "Ghar bada ho gaya, dining table pe log kam ho gaye.", "Sabse mushkil hai us gaane ko skip karna jo kabhi \"humara\" tha.", "Hostel ki pehli raat, takiye ne sab sun liya tha.", "Jinse roz baat hoti thi, unka birthday ab Facebook yaad dilata hai.", "Papa ki ghadi chal rahi hai, bas papa nahi hain.", "Kuch log chhod ke nahi jaate, bas dheere dheere reply karna band kar dete hain.", "Rona kamzori nahi, bahut der tak strong rehne ka hisaab hai.", "Maa ke purane voice note ab sabse mehengi cheez hain.", "Theek ho jaoge. Aaj nahi toh kisi aam se Tuesday ko.", "Jo khaali jagah hai, woh pyaar ka size batati hai.", "Dard ko bhi baithne do, chai pilao, phir woh khud chala jayega."],
+"Hopeful": ["Pehli naukri se nikaala gaya tha, aaj wahi kahani sabko sunata hoon.", "Result kharab tha, par maa ne phir bhi mithai banayi.", "Auto wale bhaiya ki beti doctor ban gayi. Sapne meter nahi dekhte.", "Fees udhaar ki thi, par himmat apni thi.", "Pachaas ki umar mein English seekhi. Late kuch nahi hota.", "Interview number gyarah tha, jisne haan bola.", "Gaon ki lantern se padhne wala aaj sheher roshan karta hai.", "Har \"no\" ke peeche ek raasta tha, bas mudna tha.", "Aaj sirf bistar se uth paaye? Woh bhi jeet hai.", "Dukaan band hui thi, hausla nahi. Nayi shutter kal khulegi.", "Jo log hase the, ab wahi number maangte hain.", "Beej ko bhi andhera jhelna padta hai, tab jaake ped banta hai."],
+"Dreamy": ["Bachpan mein chhat pe lete the, aur poora aasman apna tha.", "Bus ki window seat pe baith ke humne sau zindagiyan jee li.", "Kabhi lagta hai sab chhod ke pahaadon mein chai ki dukaan khol loon.", "Raat ke do baje, main aur woh zindagi jo maine jee nahi.", "Purani diary mili, usme ek chhota sa main abhi bhi sapne dekh raha tha.", "Baarish mein kaagaz ki naav gayi thi, shaayad samandar tak pahunch gayi.", "Class mein teacher padha rahe the, aur main baadalon ka course kar raha tha.", "Station pe har train mujhe kahin aur ka lagta hai.", "Kuch sheher dekhe nahi, phir bhi unki yaad aati hai.", "Nani ki kahani khatam ho gayi, par woh jungle abhi bhi mere andar hai.", "Aankh lagi toh ghar wahi purana tha, sab log bhi the.", "Sapna wahi achha jo alarm ke baad bhi yaad rahe."]};
+let hingMood='',seen=new Set();
+function card(q){const c=document.createElement('button'),t=document.createElement('span'),m=document.createElement('small');
+  c.type='button';t.textContent=q;m.textContent='Tap to copy';c.append(t,m);
+  c.onclick=async()=>{try{await navigator.clipboard.writeText(q);m.textContent='Copied'}catch{m.textContent='Select the text to copy'}setTimeout(()=>m.textContent='Tap to copy',1500)};
+  $('hing').append(c)}
+function moreHing(n){const [a,b]=HING[st.mood],x=OPEN.length,y=a.length,all=x*y*b.length;
+ for(let i=0;i<n&&seen.size<all;i++){let k;do k=Math.random()*all|0;while(seen.has(k));seen.add(k);
+  const q=OPEN[k%x]+'.\n'+a[(k/x|0)%y]+'.\n'+b[k/x/y|0];card(q)}}
+function newHing(){hingMood=st.mood;seen=new Set();$('hing').replaceChildren();REAL[st.mood].forEach(card);
+ const all=Object.values(HING).reduce((t,[a,b])=>t+OPEN.length*a.length*b.length,0);
+ $('hingText').textContent='For when you feel '+st.mood.toLowerCase()+'. Choose another mood above for different ones. These are from everyday life, and there are '+all.toLocaleString('en-IN')+' more to mix and discover with the buttons below.'}
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const st={mood:'Romantic',work:'Artist',love:'New love',q:0,who:'',vol:60,...store.get('pink-state',{})};
-if(!MOOD[st.mood])st.mood='Romantic';if(!WORK[st.work])st.work='Artist';if(!LOVE[st.love])st.love='New love';
+const old=w=>w==='Doctor or nurse'?'Doctor':w; // name used before the two were split
+st.work=old(st.work);if(!MOOD[st.mood])st.mood='Romantic';if(!WORK[st.work])st.work='Artist';if(!LOVE[st.love])st.love='New love';
 let kept=store.get('pink-kept',[]);if(!Array.isArray(kept))kept=[];
 const G={mood:MOOD,work:WORK,love:LOVE};
 for(const g in G){$(g).innerHTML=Object.keys(G[g]).map(k=>`<button type="button" data-v="${k}">${k}</button>`).join('');
@@ -255,15 +326,16 @@ function show(){
  $('title').textContent=name();$('text').textContent=poem();$('quote').textContent=quote();
  $('tune').textContent=m.m+'. Played on '+WORK[st.work][4]+'.';
  ['--s1','--s2','--sun'].forEach((v,i)=>$('hero').style.setProperty(v,m.c[i]));
- $('keep').textContent='Keep it';store.set('pink-state',st)}
+ $('keep').textContent='Keep it';songs();if(hingMood!==st.mood)newHing();store.set('pink-state',st)}
 $('all').innerHTML=Object.entries(MOOD).flatMap(([k,m])=>m.q.map(q=>`<li>${q}<span>For when you feel ${k.toLowerCase()}</span></li>`)).join('');
 function drawKept(){$('none').hidden=kept.length>0;$('keptList').replaceChildren(...kept.map((k,i)=>{
  const d=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p'),r=document.createElement('div');
  h.textContent=k.name;p.textContent=k.quote;
  const o=document.createElement('button'),x=document.createElement('button');o.textContent='Open';x.textContent='Remove';
- o.onclick=()=>{Object.assign(st,k.st);$('who').value=st.who;show();$('make').scrollIntoView()};
+ o.onclick=()=>{Object.assign(st,k.st,{work:old(k.st.work)});$('who').value=st.who;show();$('make').scrollIntoView()};
  x.onclick=()=>{kept.splice(i,1);store.set('pink-kept',kept);drawKept()};
  r.style.cssText='padding:0;display:flex;gap:8px';r.append(o,x);d.append(h,p,r);return d}))}
+$('hingMore').onclick=()=>moreHing(9);$('hingNew').onclick=()=>{$('hing').replaceChildren();moreHing(12)};
 $('next').onclick=()=>{st.q=(st.q+1)%3;show()};
 $('who').value=st.who;$('who').oninput=e=>{st.who=e.target.value;show()};
 $('keep').onclick=()=>{const {mood,work,love,q,who}=st;kept.unshift({name:name(),quote:quote(),st:{mood,work,love,q,who}});store.set('pink-kept',kept);drawKept();$('keep').textContent='Kept'};
