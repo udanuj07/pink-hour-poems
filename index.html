@@ -6,6 +6,7 @@
 <meta name="claude:search" content="A poetry website that writes a poem, a quote and soft music to match a mood, a profession and a kind of love. It also has thousands of Hinglish quotes and a built-in player with openly licensed Indian music for each mood. Visitors pick the three, add a name, play the music, copy the poem and keep favourites. Korean-inspired sky blue and pink scene with a tiled-roof lakeside pavilion, paper lanterns, cherry blossom and magpie. Also known as a mood poem generator or love quotes site.">
 <meta name="description" content="Pick your mood, your work and your kind of love. Get a poem, a quote and music to match.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffd9e5,#3b0a27);--ink:light-dark(#560d33,#ffe3ec);--deep:light-dark(#a8def7,#12405e);--card:light-dark(#fff5f8,#4a0d30);--hot:light-dark(#c9184a,#ff7fa5);--on:light-dark(#fff,#3b0a27)}
@@ -105,7 +106,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 <div><h3 id="ll">Your kind of love</h3><div class="opts" id="love" role="group" aria-labelledby="ll"></div></div>
 </div>
 <div class="sheet">
-<article class="poem" aria-live="polite"><h3 id="title"></h3><p id="text"></p></article>
+<article class="poem" aria-live="polite"><h3 id="title"></h3><p id="text"></p><button class="main" id="fresh" type="button" style="margin-top:26px">New poem</button></article>
 <div class="side">
 <div><blockquote id="quote"></blockquote><button id="next" type="button" style="margin-top:18px">Another quote</button></div>
 <div><div id="bars" aria-hidden="true"></div><p id="tune" style="margin:10px 0"></p>
@@ -126,7 +127,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 .deck button{border-color:#ffe3ec;color:#ffe3ec}.deck button:hover{background:#7d1b4d}
 .deck #sPlay{background:#ff9dbb;border-color:#ff9dbb;color:#560d33;font-weight:700;min-width:104px}
 .deck input{accent-color:#ff9dbb}.deck .t{display:flex;justify-content:space-between;font-size:14px}
-#sList{display:grid;gap:6px;margin-top:16px}#sList button{border:0;border-radius:6px;text-align:start;background:#6b1642}#sList button[aria-current=true]{background:#a8def7;color:#560d33}
+#sList{display:grid;gap:6px;margin-top:16px;max-height:310px;overflow-y:auto}#credits{max-height:260px;overflow-y:auto}#sList button{border:0;border-radius:6px;text-align:start;background:#6b1642}#sList button[aria-current=true]{background:#a8def7;color:#560d33}
 @media(max-width:760px){#songs .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="songs"><div class="in">
@@ -135,7 +136,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 <div class="deck"><b id="sName"></b><span id="sBy"></span>
 <div class="row"><button id="sPrev" type="button">Previous</button><button id="sPlay" type="button">Play</button><button id="sNext" type="button">Next</button></div>
 <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the song"><div class="t"><span id="tA">0:00</span><span id="tB"></span></div>
-<p id="sErr" role="status" hidden></p><div id="sList"></div><audio id="au" preload="none"></audio></div>
+<p id="sErr" role="status" hidden></p><div id="sList"></div><audio id="au" preload="metadata"></audio></div>
 </div></section>
 <style>
 #hing{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:26px 0}
@@ -283,21 +284,84 @@ elbows, stories, one more chair.
 If anybody asks what love is,
 point, and say it's sitting there.`,[0,2,3,2,0,2,3,2]]};
 
-// Openly licensed recordings from Wikimedia Commons: [title, artist, note, length in seconds, licence, file path]
+// Openly licensed recordings from Wikimedia Commons: [title, artist, note, length in seconds, licence, folder, file name]
 const AL='Antti Luode',KM='Kevin MacLeod',PS='Paramanu Sarkar',AK='Ustad Abdul Karim Khan',B3='CC BY 3.0',B4='CC BY 4.0',PD='Public domain';
-const mp3=(d,n)=>d+'/'+n,tr=(d,n)=>'transcoded/'+d+'/'+n+'/'+n+'.mp3';
+const S4='CC BY-SA 4.0';
 const SONGS={
-Happy:[['Happy Sitar',AL,'Sitar',167,B3,mp3('3/3c','Happy_sitar_%28Antti_Luode%29.mp3')],['Upbeat Sitar',AL,'Sitar',183,B3,mp3('7/7b','Upbeat_Sitar_%28Antti_Luode%29.mp3')],['Vadodora',KM,'Indian-style groove',223,B3,mp3('c/c3','Vadodora_%28ISRC_USUAN1400049%29.mp3')]],
-Calm:[['Indian Flute',AL,'Flute',173,B3,mp3('f/f3','Indian_Flute_%28Antti_Luode%29.mp3')],['Relax Ay Sitar',AL,'Sitar',210,B3,mp3('4/41','Relax_Ay_Sitar_%28Antti_Luode%29.mp3')]],
-Romantic:[['Amaro Porano Jaha Chay',PS,'Tagore song on piano',267,B4,tr('7/7a','Amaro_porano_jaha_chay_%28Rabindra_Sangeet%29_on_Piano_by_Paramanu_Sarkar.ogg')],['Amaro Porano Jaha Chay',PS,'Tagore song on guitar',225,B4,tr('d/df','Amaro_porano_jaha_chay_%28Rabindra_Sangeet%29_on_Electric_guitar_by_Paramanu_Sarkar.ogg')]],
-Sad:[['Jamuna Ke Teer',AK,'Old Hindi vocal',249,PD,tr('1/15','Ustad_Abdul_Karim_Khan-_Jamuna_Ke_Teer_-_Thumri_in_Raag_Bhairvi.wav')],['Raag Jhinjhoti',AK,'Old Hindi vocal',228,PD,tr('a/a6','Ustad_Abdul_Karim_Khan_-_Raag_Jhinjhoti.ogg')]],
-Hopeful:[['Bandhan film soundtrack','Saraswati Devi','Hindi film, 1940',1171,PD,tr('8/85','Bandhan%2C_1940%2C_film_sound_track.ogg')],['Jodi Tor Daak Shune',PS,'Tagore song on piano',193,B4,tr('e/e1','Jodi_tor_daak_shune_keu_%28Rabindra_Sangeet%29_on_Piano_by_Paramanu_Sarkar.ogg')]],
-Dreamy:[['Vadodora Chill Mix',KM,'Slow Indian-style groove',223,B3,mp3('e/e1','Vadodora_Chill_Mix_%28ISRC_USUAN1400050%29.mp3')],['Veena and Sitar',AL,'Veena and sitar',190,B3,mp3('7/72','Veena_and_Sitar_%28Antti_Luode%29.mp3')]]};
+Happy:[
+["Happy Sitar",AL,"Sitar",167,B3,"3/3c","Happy sitar (Antti Luode).mp3"],
+["Upbeat Sitar",AL,"Sitar",183,B3,"7/7b","Upbeat Sitar (Antti Luode).mp3"],
+["Vadodora",KM,"Indian-style groove",223,B3,"c/c3","Vadodora (ISRC USUAN1400049).mp3"],
+["Down in India",AL,"Indian-style tune",176,B3,"1/15","Down in India (Antti Luode).mp3"],
+["Living in a Sitar Nation",AL,"Sitar",202,B3,"4/46","Living in a Sitar Nation (Antti Luode).mp3"],
+["Tablas and Sitars",AL,"Tabla and sitar",182,B3,"6/6d","Tablas and Sitars (Antti Luode).mp3"],
+["Happy Dance",AL,"Dance tune",203,B3,"8/81","Happy Dance (Antti Luode).mp3"],
+["Happy Things",AL,"Cheerful tune",172,B3,"6/6c","Happy Things (Antti Luode).mp3"],
+["Carefree",KM,"Ukulele-style tune",205,B3,"5/58","Kevin MacLeod - Carefree.ogg"],
+["Vivacity",KM,"Bright orchestra",232,B3,"3/39","Vivacity (ISRC USUAN1400052).mp3"]],
+Calm:[
+["Indian Flute",AL,"Flute",173,B3,"f/f3","Indian Flute (Antti Luode).mp3"],
+["Relax Ay Sitar",AL,"Sitar",210,B3,"4/41","Relax Ay Sitar (Antti Luode).mp3"],
+["Sitar and Simple Beats",AL,"Sitar",187,B3,"2/2d","Sitar and simple beats (Antti Luode).mp3"],
+["More Flute",AL,"Flute",193,B3,"e/e8","More Flute (Antti Luode).mp3"],
+["Strings, Piano and Flute",AL,"Soft instrumental",172,B3,"b/b0","Some Strings and Piano and Ban Di flute (Antti Luode).mp3"],
+["Meditation Impromptu 01",KM,"Slow piano",213,B3,"6/67","Kevin MacLeod - 01 - Meditation Impromptu 01.ogg"],
+["Meditation Impromptu 02",KM,"Slow piano",249,B3,"e/e8","Kevin MacLeod - 02 - Meditation Impromptu 02.ogg"],
+["Meditation Impromptu 03",KM,"Slow piano",255,B3,"1/17","Kevin MacLeod - 03 - Meditation Impromptu 03.ogg"],
+["Calmant",KM,"Soft instrumental",204,B3,"3/3c","Kevin MacLeod - Calmant.ogg"],
+["Autumn Day",KM,"Gentle instrumental",185,B3,"5/59","Kevin MacLeod - Autumn Day.ogg"]],
+Romantic:[
+["Amaro Porano Jaha Chay",PS,"Tagore song on piano",267,B4,"7/7a","Amaro porano jaha chay (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg"],
+["Dariye Achho Tumi Amar",PS,"Tagore song on piano",171,B4,"6/6a","Dariye achho tumi amar (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg"],
+["Hridoy Amar Prokash Holo",PS,"Tagore song on piano",194,B4,"c/c6","Hridoy amar prokash holo (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg"],
+["Pran Chai Chokkhu Na Chay",PS,"Tagore song on piano",100,B4,"b/b7","Pran chai chokkhu na chay (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg"],
+["Phule Phule Dhole Dhole",PS,"Tagore song on piano",88,B4,"2/2c","Phule phule dhole dhole (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg"],
+["Amaro Porano Jaha Chay",PS,"Tagore song on guitar",225,B4,"d/df","Amaro porano jaha chay (Rabindra Sangeet) on Electric guitar by Paramanu Sarkar.ogg"],
+["Dariye Achho Tumi Amar",PS,"Tagore song on guitar",171,B4,"2/23","Dariye achho tumi amar (Rabindra Sangeet) on Electric guitar by Paramanu Sarkar.ogg"],
+["Hridoy Amar Prokash Holo",PS,"Tagore song on guitar",194,B4,"9/92","Hridoy amar prokash holo (Rabindra Sangeet) on Electric guitar by Paramanu Sarkar.ogg"],
+["There Is Romance",KM,"Romantic instrumental",198,B3,"6/6d","There is Romance (ISRC USUAN1100044).mp3"],
+["Love Instrumental",AL,"Love tune",197,B3,"4/4e","Love Instrumental (Antti Luode).mp3"]],
+Sad:[
+["Jamuna Ke Teer",AK,"Old Hindi vocal",249,PD,"1/15","Ustad Abdul Karim Khan- Jamuna Ke Teer - Thumri in Raag Bhairvi.wav"],
+["Raag Jhinjhoti",AK,"Old Hindi vocal",228,PD,"a/a6","Ustad Abdul Karim Khan - Raag Jhinjhoti.ogg"],
+["Thumri, 1905",'Gauhar Jaan',"Very old vocal recording",216,PD,"0/0f","Thumari By Gauhar Jaan Recorded in 1905.ogg"],
+["Jibono Moroner Simana Charaye",PS,"Tagore song on piano",173,B4,"b/b1","Jibono moroner simana charaye (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg"],
+["Jibono Moroner Simana Charaye",PS,"Tagore song on guitar",176,B4,"f/fa","Jibono moroner simana charaye (Rabindra Sangeet) on Electric guitar by Paramanu Sarkar.ogg"],
+["Heavy Heart",KM,"Sad instrumental",297,B3,"1/1e","Heavy Heart (ISRC USUAN1600002).mp3"],
+["Sad Trio",KM,"Sad instrumental",252,B3,"c/cb","Sad Trio (ISRC USUAN1100089).mp3"],
+["It Is Lost",KM,"Sad instrumental",175,B3,"f/f1","It is Lost (ISRC USUAN1100190).mp3"],
+["Night on the Docks",KM,"Lonely piano",174,B3,"d/d7","Night on the Docks - Piano (ISRC USUAN1100135).mp3"],
+["Heartbreaking",KM,"Sad instrumental",96,B3,"d/db","Heartbreaking (ISRC USUAN1100208).mp3"]],
+Hopeful:[
+["Bandhan film soundtrack",'Saraswati Devi',"Hindi film, 1940",1171,PD,"8/85","Bandhan, 1940, film sound track.ogg"],
+["Vande Mataram",'Suyash Dwivedi',"Mohan veena",146,S4,"b/ba","Vande Mataram on Mohan Veena.ogg"],
+["Jodi Tor Daak Shune Keu",PS,"Tagore song on piano",193,B4,"e/e1","Jodi tor daak shune keu (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg"],
+["Amar Mukti Aloy Aloy",PS,"Tagore song on piano",217,B4,"4/46","Amar mukti aloy aloy (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg"],
+["Tor Apon Jone Chharbe Tore",PS,"Tagore song on piano",204,B4,"3/34","Tor apon jone chharbe tore (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg"],
+["Jodi Tor Daak Shune Keu",PS,"Tagore song on guitar",209,B4,"4/4d","Jodi tor daak shune keu (Rabindra Sangeet) on Electric guitar by Paramanu Sarkar.ogg"],
+["Amar Mukti Aloy Aloy",PS,"Tagore song on guitar",216,B4,"f/f8","Amar mukti aloy aloy (Rabindra Sangeet) on Electric guitar by Paramanu Sarkar.ogg"],
+["Tor Apon Jone Chharbe Tore",PS,"Tagore song on guitar",205,B4,"0/0f","Tor apon jone chharbe tore (Rabindra Sangeet) on Electric guitar by Paramanu Sarkar.ogg"],
+["Eternal Hope",KM,"Uplifting instrumental",284,B3,"5/54","Eternal Hope (ISRC USUAN1100238).mp3"],
+["Lasting Hope",KM,"Uplifting instrumental",144,B3,"e/e4","Lasting Hope (ISRC USUAN1100178).mp3"]],
+Dreamy:[
+["Vadodora Chill Mix",KM,"Slow Indian-style groove",223,B3,"e/e1","Vadodora Chill Mix (ISRC USUAN1400050).mp3"],
+["Veena and Sitar",AL,"Veena and sitar",190,B3,"7/72","Veena and Sitar (Antti Luode).mp3"],
+["Dreaming",AL,"Dreamy tune",180,B3,"4/45","Dreaming (Antti Luode).mp3"],
+["Dream Culture",KM,"Floating instrumental",214,B3,"1/1f","Dream Culture (ISRC USUAN1300046).mp3"],
+["Fireflies and Stardust",KM,"Soft and starry",255,B3,"8/84","Fireflies and Stardust (ISRC USUAN1600061).mp3"],
+["Enchanted Journey",KM,"Magical instrumental",270,B3,"9/96","Kevin MacLeod - Enchanted Journey.ogg"],
+["Dreams Become Real",KM,"Slow and wide",410,B3,"c/cd","Dreams Become Real (ISRC USUAN1500027).mp3"],
+["Dream Catcher",KM,"Slow and wide",377,B3,"6/67","Kevin MacLeod - Dream Catcher (cc-by) (incompetech).ogg"],
+["Crinoline Dreams",KM,"Gentle instrumental",246,B3,"a/ae","Crinoline Dreams (ISRC USUAN1700073).mp3"],
+["City of Dreams",AL,"Dreamy tune",190,B3,"3/36","City of dreams (Antti Luode).mp3"]]};
+// Files that are not mp3 already have an mp3 copy, which plays on every phone.
+const enc=f=>encodeURIComponent(f.replace(/ /g,'_')).replace(/[()]/g,c=>c==='('?'%28':'%29');
+const path=(d,f)=>/mp3$/.test(f)?d+'/'+enc(f):'transcoded/'+d+'/'+enc(f)+'/'+enc(f)+'.mp3';
 const au=$('au'),clock=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');let songMood='',si=0;
-function load(i,go){const L=SONGS[songMood];si=(i+L.length)%L.length;const [n,by,k,len,,f]=L[si];
- $('sErr').hidden=true;$('sName').textContent=n;$('sBy').textContent=by+', '+k.toLowerCase();$('tA').textContent='0:00';$('tB').textContent=clock(len);$('seek').value=0;
- au.src='https://upload.wikimedia.org/wikipedia/commons/'+f;
- [...$('sList').children].forEach((b,j)=>b.setAttribute('aria-current',j===si));if(go)playSong()}
+function load(i,go){const L=SONGS[songMood];si=(i+L.length)%L.length;const [n,by,k,len,,d,f]=L[si];
+ $('sErr').hidden=true;$('sName').textContent=n;$('sBy').textContent=by+' · '+k;$('tA').textContent='0:00';$('tB').textContent=clock(len);$('seek').value=0;
+ au.src='https://upload.wikimedia.org/wikipedia/commons/'+path(d,f);
+ [...$('sList').children].forEach((b,j)=>{b.setAttribute('aria-current',j===si);if(j===si)$('sList').scrollTop=b.offsetTop-$('sList').offsetTop-60});if(go)playSong()}
 let want=false;
 function playSong(){if(on)toggle();want=true;au.volume=st.vol/100;$('barName').textContent='Loading…';
  au.play().then(()=>{want=false;labels()},e=>{if(e.name==='NotAllowedError'){want=false;labels()}else if(e.name!=='AbortError')noSong()})}
@@ -308,15 +372,16 @@ function songs(){if(songMood===st.mood)return;const was=!au.paused||on;if(on)tog
 const playPause=()=>on?toggle():au.paused?playSong():au.pause();
 for(const i of['sPlay','heroPlay','barPlay'])$(i).onclick=playPause;
 function labels(){const go=on||!au.paused;$('sPlay').textContent=$('barPlay').textContent=go?'Pause':'Play';$('heroPlay').textContent=go?'Pause the music':'Play the music';
- $('barName').textContent=on?'Soft melody':$('sName').textContent}
-$('barMood').innerHTML=Object.keys(MOOD).map(k=>`<option>${k}</option>`).join('');$('barMood').onchange=e=>{st.mood=e.target.value;st.q=0;show()};
+ const wait=!au.paused&&au.readyState<3;$('barName').textContent=on?'Soft melody':(wait?'Loading ':'')+$('sName').textContent+(wait?'…':'');
+ if(!on)$('tA').textContent=wait?'Loading…':clock(au.currentTime)}
+$('barMood').innerHTML=Object.keys(MOOD).map(k=>`<option>${k}</option>`).join('');$('barMood').onchange=e=>{st.mood=e.target.value;st.q=Math.random()*3|0;newPoem();show()};
 $('sPrev').onclick=()=>load(si-1,true);$('sNext').onclick=()=>load(si+1,true);au.onended=()=>load(si+1,true);
-au.onplay=au.onpause=labels;au.onerror=()=>{if(want)noSong()};
+au.onplay=au.onpause=au.onplaying=au.onwaiting=au.oncanplay=labels;au.onerror=()=>{if(want)noSong()};
 const len=()=>isFinite(au.duration)&&au.duration||SONGS[songMood][si][3];
 au.ontimeupdate=()=>{$('tA').textContent=clock(au.currentTime);$('seek').value=au.currentTime/len()*1000};
 $('seek').oninput=e=>{if(au.readyState)au.currentTime=e.target.value/1000*len()};
-const LIC={[B3]:'https://creativecommons.org/licenses/by/3.0/',[B4]:'https://creativecommons.org/licenses/by/4.0/'};
-$('credits').innerHTML=Object.values(SONGS).flat().map(([n,by,k,,l,f])=>{const x=f.replace('transcoded/','').split('/')[2];return `<li><a href="https://commons.wikimedia.org/wiki/File:${x}">${n}</a> (${k.toLowerCase()}) by ${by}, ${LIC[l]?`<a href="${LIC[l]}">${l}</a>`:l.toLowerCase()}</li>`}).join('');
+const LIC={[B3]:'https://creativecommons.org/licenses/by/3.0/',[B4]:'https://creativecommons.org/licenses/by/4.0/',[S4]:'https://creativecommons.org/licenses/by-sa/4.0/'};
+$('credits').innerHTML=Object.values(SONGS).flat().map(([n,by,k,,l,d,f])=>`<li><a href="https://commons.wikimedia.org/wiki/File:${enc(f)}">${n}</a> (${k}) by ${by}, ${LIC[l]?`<a href="${LIC[l]}">${l}</a>`:l.toLowerCase()}</li>`).join('');
 
 // Hinglish quotes: one opening + one middle + one ending. 30 x 17 x 17 x 6 moods = 52,020 quotes.
 const OPEN=["Khidki pe baarish hai", "Chai abhi garam hai", "Raat thodi lambi hai", "Chaand aaj paas hai", "Sheher so raha hai", "Hawa mein khushboo hai", "Subah abhi nayi hai", "Raasta khaali hai", "Phone silent pe hai", "Chhat pe sitaare hain", "Shaam gulaabi hai", "Purana gaana baj raha hai", "Train late hai", "Sadak geeli hai", "Diya abhi jal raha hai", "Dhoop halki si hai", "Parde hil rahe hain", "Coffee aadhi bachi hai", "Gali mein sannata hai", "Samandar shaant hai", "Baadal ghar laut rahe hain", "Kitaab khuli padi hai", "Mausam badal raha hai", "Aangan mein phool gire hain", "Ghadi dheere chal rahi hai", "Patang abhi hawa mein hai", "Deewar pe purani tasveer hai", "Pehli thand aayi hai", "Lamp ki roshni kam hai", "Sunday ki dopahar hai"];
@@ -357,8 +422,118 @@ st.work=old(st.work);if(!MOOD[st.mood])st.mood='Romantic';if(!WORK[st.work])st.w
 let kept=store.get('pink-kept',[]);if(!Array.isArray(kept))kept=[];
 const G={mood:MOOD,work:WORK,love:LOVE};
 for(const g in G){$(g).innerHTML=Object.keys(G[g]).map(k=>`<button type="button" data-v="${k}">${k}</button>`).join('');
- $(g).addEventListener('click',e=>{const v=e.target.dataset.v;if(v){st[g]=v;if(g==='mood')st.q=0;show()}})}
-const poem=()=>[MOOD[st.mood].p,WORK[st.work][0],LOVE[st.love][0]].join('\n\n');
+ $(g).addEventListener('click',e=>{const v=e.target.dataset.v;if(v){st[g]=v;if(g==='mood')st.q=Math.random()*3|0;newPoem();show()}})}
+// More verses. Each new poem picks one opening, one middle and one ending, so it changes every time.
+const MORE={
+"mood": {
+"Happy": [
+"Someone whistled past the gate\nand left the tune behind for you.\nThe sky had only planned on gray,\nthen changed its mind and came out blue.",
+"The mangoes ripened overnight,\nthe dog has stolen someone's shoe,\nand laughter runs from room to room\nwith nothing better it could do.",
+"You woke before the clock could speak.\nThe curtain waved, the sparrow sang.\nA small, unreasonable joy\ngot up and danced as each bell rang.",
+"Today the sun has rolled its sleeves\nand put its feet up on your sill.\nIt says there's nowhere else to be.\nYou laugh, and it is laughing still.",
+"A kite went up. A child looked up.\nThe whole street stopped to watch it climb,\nand for a minute, everyone\nwas seven at the same sweet time."
+],
+"Calm": [
+"The clock forgets to hurry you.\nThe steam goes curling off the tea.\nA leaf comes down without a sound\nand nothing asks what you should be.",
+"Between two thoughts there is a field.\nYou found the gate. You wandered in.\nThe grass is long, the light is slow,\nand there is nothing here to win.",
+"The moon has drawn a silver path\nacross the water to your feet.\nYou need not walk it. You may sit\nand let the quiet be complete.",
+"The day has taken off its shoes\nand left them neatly by the door.\nThe rooms breathe out. The lamp is low.\nYou have enough. You need no more.",
+"The snow is falling on the roof\nas gently as a folded sheet.\nThe world has lowered its own voice\nand laid the silence at your feet."
+],
+"Romantic": [
+"I meant to write about the moon\nbut wrote about your hands instead,\nthe way they hold a cup of tea,\nthe way they talk to what you've said.",
+"Two umbrellas, one small street,\nand neither of us walking fast.\nThe rain kept time upon the leaves\nand begged the evening please to last.",
+"You laughed, and every lantern turned\nto find out where the light had gone.\nI've carried that one second home\nand quietly I leave it on.",
+"There is a song I only know\nwhen you are humming in the hall.\nI've never asked you for its name.\nI hope it has no name at all.",
+"The river kept the sunset's coat,\nthe willow leaned to hear us speak,\nand all the words I had rehearsed\nturned into colour on my cheek."
+],
+"Sad": [
+"The chair is where it always was.\nThe cup still waits upon the shelf.\nYou speak a little to the room\nand then a little to yourself.",
+"Some evenings have a heavier coat.\nYou wear it, and you walk on through.\nThe streetlights, one by one by one,\nlean down to keep an eye on you.",
+"A letter you will never send\nlies folded in the second drawer.\nIt isn't wrong to love a thing\nthat cannot answer any more.",
+"The sea takes back what it had lent,\nthe shore is left with foam and stone,\nyet look how patiently it stays.\nIt has been left, but not alone.",
+"You cried, and nothing fell apart.\nThe night just moved a little near\nand held the window open wide\nso that the first birds could be here."
+],
+"Hopeful": [
+"The candle bent but did not break.\nThe wind grew tired and went to bed.\nA little flame can hold a room\nand all the dark that lies ahead.",
+"The map was torn along the fold\njust where you thought the road would be.\nYou drew a new one with your feet\nand found it ended at the sea.",
+"There is a light in one more house\nthan there was light the night before.\nThat's how a morning gets its start:\none window, then another door.",
+"The river met a wall of stone\nand did not argue, did not stay.\nIt sang a little to itself\nand then it found another way.",
+"You planted something in the rain\nand could not see it for the mud.\nBut underneath, without a sound,\nthe dark was busy with a bud."
+],
+"Dreamy": [
+"The staircase led into the sea,\nthe fish wore lanterns, small and bright.\nYou asked them where the morning lived.\nThey pointed upward, through the night.",
+"A train of glass goes through the clouds\nwith only you on board tonight.\nThe ticket says no place at all,\njust: window seat, and lots of light.",
+"You met the moon outside a shop\nwhere it was buying thread and lace\nto mend a tear above the hills.\nIt smiled. It almost knew your face.",
+"The garden grew while you were gone.\nThe roses learned to speak in rhyme.\nA cat explained, politely, that\nyou'd both been here another time.",
+"Your pillow is a little boat.\nThe ceiling opens like a flower.\nThe stars come down to ask you in\nand time forgets to strike the hour."
+]
+},
+"work": {
+"Teacher": [
+"The chalk dust settles on your sleeve\nlike snow from forty little storms.\nYou answer why, and why, and why,\nand watch a mind take on its forms."
+],
+"Student": [
+"You underline a line in blue\nand dream a little in the space.\nThe world is bigger than the test\nand it is saving you a place."
+],
+"Doctor": [
+"You listen with a disc of steel\nto hearts that do not know your name,\nand carry home, beneath your ribs,\na little of each patient's flame."
+],
+"Nurse": [
+"You know the hour when fears wake up.\nYou know which hand will need a hand.\nYou straighten blankets, pour the water,\nstay a while, and understand."
+],
+"Engineer": [
+"You ask a thing why it won't work\nuntil, at last, it tells you true.\nThere's poetry in every bolt\nthat holds because of what you knew."
+],
+"Artist": [
+"An empty page looks back at you\nand neither one of you will blink.\nThen something shy steps out of nowhere\nwearing just a drop of ink."
+],
+"Farmer": [
+"You trust the ground with all you have\nand wait as only farmers can.\nThe harvest is a conversation\nthat a single seed began."
+],
+"Chef": [
+"The onion makes you weep, the bread\nforgives you, rising in the heat.\nYou taste, and add a pinch of patience.\nNow the evening is complete."
+],
+"Homemaker": [
+"You know which stair will creak at night,\nwhich plant is thirsty, who is sad.\nNo one hands you any medal\nfor the finest day they've had."
+],
+"Business owner": [
+"You count the coins, you count the days,\nyou count on people, most of all.\nSomewhere a stranger tells a friend\nabout your light, your door, your wall."
+],
+"Driver": [
+"You know the city by its breathing,\nwhere it hurries, where it rests.\nThe mirror holds a hundred faces.\nYou have carried all your guests."
+]
+},
+"love": {
+"New love": [
+"And now your phone lights up at midnight\nand your heart gets there before.\nNothing's promised. Something's starting,\nsoft as slippers at the door.",
+"And there's a name you try out softly\nwhen there's no one else around.\nIt fits the quiet of the kitchen.\nIt has such a morning sound."
+],
+"Lasting love": [
+"And someone keeps the bigger portion\nalways on your side of the plate.\nLove's not thunder after decades.\nLove is leaving on the gate.",
+"And there are two pairs of old glasses\non the table, side by side.\nYou have read the same long story.\nNeither skipped, and neither lied."
+],
+"Far away": [
+"And there's a clock you keep in secret\nset to someone else's day.\nYou say goodnight into their morning.\nLove knows how to find the way.",
+"And there's an airport in your future\nwith a face among the crowd.\nTill then you fold the miles like letters,\ntill then you read them half aloud."
+],
+"Unspoken": [
+"And there's a sentence you keep starting\nwith the weather, with the news.\nThe heart stands just behind the curtain\nin its best and shyest shoes.",
+"And you have learned the art of passing\njust as slowly as you dare.\nPerhaps they know. Perhaps they've wondered\nwhy the air grows warmer there."
+],
+"Loving myself": [
+"So thank the feet that brought you this far,\nthank the hands, the stubborn spine.\nLook in the mirror like an old friend\nwho was yours the whole long time.",
+"So speak to you as you'd to children,\nslowly, kindly, on one knee.\nYou've been waiting for permission.\nYou have always held the key."
+],
+"Family and friends": [
+"And there are friends who come unasked\nwith soup and jokes and terrible songs.\nThey do not fix a single thing.\nThey only stay, where love belongs.",
+"And there's a call that starts with nothing,\nhave you eaten, how's the rain.\nUnderneath each little question\nlove is asking it again."
+]
+}
+};
+const verses=g=>[g==='mood'?MOOD[st.mood].p:G[g][st[g]][0],...MORE[g][st[g]]];
+const poem=()=>['mood','work','love'].map((g,i)=>verses(g)[st.v[i]]||verses(g)[0]).join('\n\n');
+function newPoem(){const old=st.v||[];st.v=['mood','work','love'].map((g,i)=>{const n=verses(g).length;let k;do k=Math.random()*n|0;while(n>1&&k===old[i]);return k})}
 const name=()=>MOOD[st.mood].t+', for '+(st.who.trim()||(/^[AE]/.test(st.work)?'an ':'a ')+st.work.toLowerCase());
 const quote=()=>MOOD[st.mood].q[st.q%3]||MOOD[st.mood].q[0];
 function show(){
@@ -373,16 +548,17 @@ function drawKept(){$('none').hidden=kept.length>0;$('keptList').replaceChildren
  const d=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p'),r=document.createElement('div');
  h.textContent=k.name;p.textContent=k.quote;
  const o=document.createElement('button'),x=document.createElement('button');o.textContent='Open';x.textContent='Remove';
- o.onclick=()=>{Object.assign(st,k.st,{work:old(k.st.work)});$('who').value=st.who;show();$('make').scrollIntoView()};
+ o.onclick=()=>{Object.assign(st,{v:[0,0,0]},k.st,{work:old(k.st.work)});$('who').value=st.who;show();$('make').scrollIntoView()};
  x.onclick=()=>{kept.splice(i,1);store.set('pink-kept',kept);drawKept()};
  r.style.cssText='padding:0;display:flex;gap:8px';r.append(o,x);d.append(h,p,r);return d}))}
 $('hingMore').onclick=()=>moreHing(9);$('hingNew').onclick=()=>{$('hing').replaceChildren();moreHing(12)};
 $('next').onclick=()=>{st.q=(st.q+1)%3;show()};
 $('who').value=st.who;$('who').oninput=e=>{st.who=e.target.value;show()};
-$('keep').onclick=()=>{const {mood,work,love,q,who}=st;kept.unshift({name:name(),quote:quote(),st:{mood,work,love,q,who}});store.set('pink-kept',kept);drawKept();$('keep').textContent='Kept'};
+$('keep').onclick=()=>{const {mood,work,love,q,who,v}=st;kept.unshift({name:name(),quote:quote(),st:{mood,work,love,q,who,v:[...v]}});store.set('pink-kept',kept);drawKept();$('keep').textContent='Kept'};
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(name()+'\n\n'+poem()+'\n\n“'+quote()+'”')}catch{ok=false}
  $('copy').textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>$('copy').textContent='Copy poem',1800)};
-$('any').onclick=()=>{for(const g in G){const k=Object.keys(G[g]);st[g]=k[Math.random()*k.length|0]}st.q=Math.random()*3|0;show()};
+$('any').onclick=()=>{for(const g in G){const k=Object.keys(G[g]);st[g]=k[Math.random()*k.length|0]}st.q=Math.random()*3|0;newPoem();show()};
+$('fresh').onclick=()=>{newPoem();st.q=(st.q+1)%3;show()};
 
 // Music: notes are scheduled slightly ahead of the clock.
 let ac,out,timer,step=0,at=0,mel=4,on=false;
@@ -422,7 +598,7 @@ $('bloom').innerHTML=Array.from({length:150},(_,i)=>{const a=rnd(i,1)*6.283,r=Ma
  return `<circle cx="${(cx+Math.cos(a)*r*88-l*12).toFixed()}" cy="${(cy+Math.sin(a)*r*62-l*14).toFixed()}" r="${(12+rnd(i,3)*15*(1.2-l)).toFixed()}" fill="${pk[Math.min(4,l*5|0)]}"/>`}).join('');
 $('lamps').innerHTML=[[900,297,'#e8506f'],[948,334,'#4fb4e0'],[1118,308,'#f2b84b']].map(([x,y,c])=>`<path fill="${c}" d="M${x-9} ${y}h18q14 20 0 42h-18q-14-22 0-42z"/><path fill="#fff" opacity=".45" d="M${x-7} ${y+4}q-8 17 0 34h5q-6-17 0-34z"/><path fill="#5c1038" d="M${x-9} ${y-4}h18v5h-18zM${x-9} ${y+41}h18v5h-18zM${x-1} ${y+46}h2v16h-2z"/>`).join('');
 $('petals').innerHTML=Array.from({length:16},(_,i)=>`<g transform="translate(${520+rnd(i,4)*700|0} ${rnd(i,6)*60|0})"><path class="pt" style="animation-delay:-${(rnd(i,5)*13).toFixed(1)}s" fill="${pk[1+i%4]}" d="M0 0q9-12 18 0q-9 10-18 0z"/></g>`).join('');
-show();drawKept();
+newPoem();show();drawKept();
 }
 </script>
 </body>
