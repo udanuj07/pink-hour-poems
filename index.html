@@ -7,7 +7,9 @@
 <meta name="description" content="Pick your mood, your work and your kind of love. Get a poem, a quote and music to match.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://upload.wikimedia.org">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<script>// Remember a press on Play made before the rest of the page is ready, and slow internet never holds up the page for fonts.
+document.addEventListener('click',e=>{if(!window.pinkReady&&e.target.closest?.('#barPlay,#heroPlay,#sPlay')){window.pinkEarly=true;e.target.textContent='Loading…'}},true)</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffd9e5,#3b0a27);--ink:light-dark(#560d33,#ffe3ec);--deep:light-dark(#a8def7,#12405e);--card:light-dark(#fff5f8,#4a0d30);--hot:light-dark(#c9184a,#ff7fa5);--on:light-dark(#fff,#3b0a27)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -603,6 +605,7 @@ $('bloom').innerHTML=Array.from({length:150},(_,i)=>{const a=rnd(i,1)*6.283,r=Ma
 $('lamps').innerHTML=[[900,297,'#e8506f'],[948,334,'#4fb4e0'],[1118,308,'#f2b84b']].map(([x,y,c])=>`<path fill="${c}" d="M${x-9} ${y}h18q14 20 0 42h-18q-14-22 0-42z"/><path fill="#fff" opacity=".45" d="M${x-7} ${y+4}q-8 17 0 34h5q-6-17 0-34z"/><path fill="#5c1038" d="M${x-9} ${y-4}h18v5h-18zM${x-9} ${y+41}h18v5h-18zM${x-1} ${y+46}h2v16h-2z"/>`).join('');
 $('petals').innerHTML=Array.from({length:16},(_,i)=>`<g transform="translate(${520+rnd(i,4)*700|0} ${rnd(i,6)*60|0})"><path class="pt" style="animation-delay:-${(rnd(i,5)*13).toFixed(1)}s" fill="${pk[1+i%4]}" d="M0 0q9-12 18 0q-9 10-18 0z"/></g>`).join('');
 newPoem();show();drawKept();
+window.pinkReady=true;labels();if(window.pinkEarly)playSong();
 }
 </script>
 </body>
