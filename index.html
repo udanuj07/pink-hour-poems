@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pink hour poems</title>
-<meta name="claude:search" content="A poetry website that writes a poem, a quote and soft music to match a mood, a profession and a kind of love. It also has thousands of Hinglish quotes and a Spotify player with a Hindi playlist for each mood. Visitors pick the three, add a name, play the music, copy the poem and keep favourites. Korean-inspired sky blue and pink scene with a tiled-roof lakeside pavilion, paper lanterns, cherry blossom and magpie. Also known as a mood poem generator or love quotes site.">
+<meta name="claude:search" content="A poetry website that writes a poem, a quote and soft music to match a mood, a profession and a kind of love. It also has thousands of Hinglish quotes and a built-in player with openly licensed Indian music for each mood. Visitors pick the three, add a name, play the music, copy the poem and keep favourites. Korean-inspired sky blue and pink scene with a tiled-roof lakeside pavilion, paper lanterns, cherry blossom and magpie. Also known as a mood poem generator or love quotes site.">
 <meta name="description" content="Pick your mood, your work and your kind of love. Get a poem, a quote and music to match.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
@@ -42,7 +42,7 @@ nav a{padding:9px 0;text-underline-offset:5px}
 @media(max-width:700px){.hero{display:flex;flex-direction:column-reverse}.hero svg{height:350px}.say{position:static;padding:28px 16px 0;width:auto}nav b{width:100%}}
 @keyframes f{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(-240px,680px) rotate(400deg)}}
 </style>
-<nav><b>Pink hour</b><a href="#make">Your poem</a><a href="#songs">Hindi songs</a><a href="#hinglish">Hinglish</a><a href="#quotes">Quotes</a><a href="#kept">Favourites</a></nav>
+<nav><b>Pink hour</b><a href="#make">Your poem</a><a href="#songs">Songs</a><a href="#hinglish">Hinglish</a><a href="#quotes">Quotes</a><a href="#kept">Favourites</a></nav>
 <header class="hero" id="hero">
 <svg viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--s1,#86d0f5)"/><stop offset="1" stop-color="var(--s2,#ffc2d6)"/></linearGradient>
@@ -75,7 +75,7 @@ nav a{padding:9px 0;text-underline-offset:5px}
 <path fill="#c9184a" d="M906 484l30-6 5 20-30 6z"/><path fill="#fff5f8" d="M909 481l28-6 4 18-28 6z"/>
 <g id="petals"></g>
 </svg>
-<div class="say"><h1>A poem for the way you feel today</h1><p>Choose your mood, your work and your kind of love. The words and the music follow.</p><button class="main" id="heroPlay" type="button">Play the music</button> <a class="hs" href="#songs">Hindi songs</a></div>
+<div class="say"><h1>A poem for the way you feel today</h1><p>Choose your mood, your work and your kind of love. The words and the music follow.</p><button class="main" id="heroPlay" type="button">Play the music</button> <a class="hs" href="#songs">See the songs</a></div>
 </header>
 <div class="silk"></div>
 
@@ -109,7 +109,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 <div class="side">
 <div><blockquote id="quote"></blockquote><button id="next" type="button" style="margin-top:18px">Another quote</button></div>
 <div><div id="bars" aria-hidden="true"></div><p id="tune" style="margin:10px 0"></p>
-<button class="main" id="play" type="button">Play the music</button>
+<button class="main" id="play" type="button">Play a soft melody</button>
 <label for="vol" style="margin-top:12px">Volume</label><input id="vol" type="range" min="0" max="100" value="60"></div>
 <div><label for="who">Who is it for?</label><input id="who" type="text" maxlength="40" placeholder="A name, if you like" autocomplete="off"></div>
 <div class="row"><button id="copy" type="button">Copy poem</button><button id="keep" type="button">Keep it</button><button id="any" type="button">Surprise me</button></div>
@@ -119,15 +119,23 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 <style>
 .hs{display:inline-block;padding:9px 22px;margin:8px 0 0 6px;border:1.5px solid #560d33;border-radius:99px;text-decoration:none;font-weight:700}
 #songs{background:var(--deep)}
-#songs .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px 48px;align-items:center}
-#songs p{margin:14px 0 20px}#songs iframe{display:block;width:100%;height:352px;border:0;border-radius:12px}
-#songs small{display:block;font-size:14px;margin-top:16px}
-#songs a{display:inline-block;padding:9px 20px;border-radius:99px;background:var(--hot);color:var(--on);text-decoration:none}
+#songs .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px 48px;align-items:center}
+#songs p{margin:14px 0}#songs small,#songs summary{font-size:14px}#songs summary{cursor:pointer;padding:10px 0}#songs li{margin-bottom:6px;font-size:14px}
+.deck{background:#560d33;color:#ffe3ec;border-radius:12px;padding:clamp(18px,3vw,32px)}
+.deck b{display:block;font-size:24px;line-height:1.25}.deck .row{margin:14px 0;align-items:center}
+.deck button{border-color:#ffe3ec;color:#ffe3ec}.deck button:hover{background:#7d1b4d}
+.deck #sPlay{background:#ff9dbb;border-color:#ff9dbb;color:#560d33;font-weight:700;min-width:104px}
+.deck input{accent-color:#ff9dbb}.deck .t{display:flex;justify-content:space-between;font-size:14px}
+#sList{display:grid;gap:6px;margin-top:16px}#sList button{border:0;border-radius:6px;text-align:start;background:#6b1642}#sList button[aria-current=true]{background:#a8def7;color:#560d33}
 @media(max-width:760px){#songs .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="songs"><div class="in">
-<div><h2>Hindi songs for your mood</h2><p id="songText" aria-live="polite"></p><a id="songLink" target="_blank" rel="noopener" href="https://open.spotify.com">Open in Spotify</a><small>Songs play through Spotify. Log in to Spotify to hear them in full.</small></div>
-<div id="songBox"></div>
+<div><h2>Songs for your mood</h2><p id="songText"></p>
+<details><summary>Music credits and licences</summary><ul id="credits" style="padding-left:18px"></ul></details></div>
+<div class="deck"><b id="sName"></b><span id="sBy"></span>
+<div class="row"><button id="sPrev" type="button">Previous</button><button id="sPlay" type="button">Play</button><button id="sNext" type="button">Next</button></div>
+<input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the song"><div class="t"><span id="tA">0:00</span><span id="tB"></span></div>
+<p id="sErr" role="status" hidden></p><div id="sList"></div><audio id="au" preload="none"></audio></div>
 </div></section>
 <style>
 #hing{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:26px 0}
@@ -151,7 +159,7 @@ footer{background:#560d33;color:#ffe3ec}
 <section class="band" id="kept"><div class="in"><h2>Your favourites</h2><p id="none" style="margin-top:14px">Nothing kept yet. Press “Keep it” beside a poem and it will wait for you here, in this browser.</p><div id="keptList"></div></div></section>
 </main>
 <div class="silk"></div>
-<footer class="band"><div class="in"><h2>Pink hour</h2><p style="margin-top:12px;max-width:60ch">Every poem and quote here was written for this site by Ud. The music is composed live in your browser, so it is never quite the same twice. The Hindi songs belong to their artists and play through Spotify.</p></div></footer>
+<footer class="band"><div class="in"><h2>Pink hour</h2><p style="margin-top:12px;max-width:60ch">Every poem and quote here was written for this site by Ud. The songs are openly licensed recordings from Wikimedia Commons, credited beside the player.</p></div></footer>
 
 <script>
 {
@@ -265,17 +273,34 @@ elbows, stories, one more chair.
 If anybody asks what love is,
 point, and say it's sitting there.`,[0,2,3,2,0,2,3,2]]};
 
-// Spotify playlist for each mood: [playlist id, playlist name]. Swap an id to change the songs.
-const SONGS={Happy:['37i9dQZF1DX0XUfTFmNBRM','Hot Hits Hindi'],Calm:['37i9dQZF1DX3AQIJcCkXwU','Indian Chill'],Romantic:['37i9dQZF1DXdpQPPZq3F7n','Bollywood Mush'],
-Sad:['37i9dQZF1DXdFesNN9TzXT','Sad Hindi Melodies'],Hopeful:['379Ebx2QsMxBBjpjkUfhue','Bollywood Morning vibes'],Dreamy:['37i9dQZF1DWX3SoTqhs2rq','1 AM Feels Hindi']};
-let songMood='';
-function songs(){if(songMood===st.mood)return;songMood=st.mood;const [id,n]=SONGS[st.mood];
- $('songText').textContent='You feel '+st.mood.toLowerCase()+', so here is “'+n+'”. Change your mood above and the songs change too.';
- $('songLink').href='https://open.spotify.com/playlist/'+id;
- const f=document.createElement('iframe');f.title='Spotify player: '+n;f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';f.loading='lazy';f.src='https://open.spotify.com/embed/playlist/'+id;$('songBox').replaceChildren(f)}
-document.addEventListener('securitypolicyviolation',e=>{if(/frame/.test(e.effectiveDirective))$('songBox').textContent='The Spotify player cannot load in this preview. Use the button to open the songs.'});
-// Pause the site's own melody when someone starts using the Spotify player.
-addEventListener('blur',()=>setTimeout(()=>{if(on&&document.activeElement?.tagName==='IFRAME')toggle()}));
+// Openly licensed recordings from Wikimedia Commons: [title, artist, note, length in seconds, licence, file path]
+const AL='Antti Luode',KM='Kevin MacLeod',PS='Paramanu Sarkar',AK='Ustad Abdul Karim Khan',B3='CC BY 3.0',B4='CC BY 4.0',PD='Public domain';
+const mp3=(d,n)=>d+'/'+n,tr=(d,n)=>'transcoded/'+d+'/'+n+'/'+n+'.mp3';
+const SONGS={
+Happy:[['Happy Sitar',AL,'Sitar',167,B3,mp3('3/3c','Happy_sitar_%28Antti_Luode%29.mp3')],['Upbeat Sitar',AL,'Sitar',183,B3,mp3('7/7b','Upbeat_Sitar_%28Antti_Luode%29.mp3')],['Vadodora',KM,'Indian-style groove',223,B3,mp3('c/c3','Vadodora_%28ISRC_USUAN1400049%29.mp3')]],
+Calm:[['Indian Flute',AL,'Flute',173,B3,mp3('f/f3','Indian_Flute_%28Antti_Luode%29.mp3')],['Relax Ay Sitar',AL,'Sitar',210,B3,mp3('4/41','Relax_Ay_Sitar_%28Antti_Luode%29.mp3')]],
+Romantic:[['Amaro Porano Jaha Chay',PS,'Tagore song on piano',267,B4,tr('7/7a','Amaro_porano_jaha_chay_%28Rabindra_Sangeet%29_on_Piano_by_Paramanu_Sarkar.ogg')],['Amaro Porano Jaha Chay',PS,'Tagore song on guitar',225,B4,tr('d/df','Amaro_porano_jaha_chay_%28Rabindra_Sangeet%29_on_Electric_guitar_by_Paramanu_Sarkar.ogg')]],
+Sad:[['Jamuna Ke Teer',AK,'Old Hindi vocal',249,PD,tr('1/15','Ustad_Abdul_Karim_Khan-_Jamuna_Ke_Teer_-_Thumri_in_Raag_Bhairvi.wav')],['Raag Jhinjhoti',AK,'Old Hindi vocal',228,PD,tr('a/a6','Ustad_Abdul_Karim_Khan_-_Raag_Jhinjhoti.ogg')]],
+Hopeful:[['Bandhan film soundtrack','Saraswati Devi','Hindi film, 1940',1171,PD,tr('8/85','Bandhan%2C_1940%2C_film_sound_track.ogg')],['Jodi Tor Daak Shune',PS,'Tagore song on piano',193,B4,tr('e/e1','Jodi_tor_daak_shune_keu_%28Rabindra_Sangeet%29_on_Piano_by_Paramanu_Sarkar.ogg')]],
+Dreamy:[['Vadodora Chill Mix',KM,'Slow Indian-style groove',223,B3,mp3('e/e1','Vadodora_Chill_Mix_%28ISRC_USUAN1400050%29.mp3')],['Veena and Sitar',AL,'Veena and sitar',190,B3,mp3('7/72','Veena_and_Sitar_%28Antti_Luode%29.mp3')]]};
+const au=$('au'),clock=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');let songMood='',si=0;
+function load(i,go){const L=SONGS[songMood];si=(i+L.length)%L.length;const [n,by,k,len,,f]=L[si];
+ $('sErr').hidden=true;$('sName').textContent=n;$('sBy').textContent=by+', '+k.toLowerCase();$('tA').textContent='0:00';$('tB').textContent=clock(len);$('seek').value=0;
+ au.src='https://upload.wikimedia.org/wikipedia/commons/'+f;
+ [...$('sList').children].forEach((b,j)=>b.setAttribute('aria-current',j===si));if(go)playSong()}
+function playSong(){if(on)toggle();au.volume=st.vol/100;au.play().catch(e=>{if(e.name!=='AbortError')noSong()})}
+function noSong(){$('sErr').hidden=false;$('sErr').textContent='This song could not load here. Check your connection, or open the site at pink-hour-poems.vercel.app.'}
+function songs(){if(songMood===st.mood)return;const was=!au.paused;songMood=st.mood;
+ $('songText').textContent='You feel '+st.mood.toLowerCase()+'. Press play and the songs run one after another, right here on this page. Pick another mood and they change.';
+ $('sList').replaceChildren(...SONGS[songMood].map(([n,by,k,len],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n+' · '+k+' · '+clock(len);b.onclick=()=>load(i,true);return b}));load(0,was)}
+$('sPlay').onclick=$('heroPlay').onclick=()=>au.paused?playSong():au.pause();
+$('sPrev').onclick=()=>load(si-1,true);$('sNext').onclick=()=>load(si+1,true);au.onended=()=>load(si+1,true);
+au.onplay=au.onpause=()=>{$('sPlay').textContent=au.paused?'Play':'Pause';$('heroPlay').textContent=au.paused?'Play the music':'Pause the music'};
+const len=()=>isFinite(au.duration)&&au.duration||SONGS[songMood][si][3];
+au.ontimeupdate=()=>{$('tA').textContent=clock(au.currentTime);$('seek').value=au.currentTime/len()*1000};
+$('seek').oninput=e=>{if(au.readyState)au.currentTime=e.target.value/1000*len()};
+const LIC={[B3]:'https://creativecommons.org/licenses/by/3.0/',[B4]:'https://creativecommons.org/licenses/by/4.0/'};
+$('credits').innerHTML=Object.values(SONGS).flat().map(([n,by,k,,l,f])=>{const x=f.replace('transcoded/','').split('/')[2];return `<li><a href="https://commons.wikimedia.org/wiki/File:${x}">${n}</a> (${k.toLowerCase()}) by ${by}, ${LIC[l]?`<a href="${LIC[l]}">${l}</a>`:l.toLowerCase()}</li>`}).join('');
 
 // Hinglish quotes: one opening + one middle + one ending. 30 x 17 x 17 x 6 moods = 52,020 quotes.
 const OPEN=["Khidki pe baarish hai", "Chai abhi garam hai", "Raat thodi lambi hai", "Chaand aaj paas hai", "Sheher so raha hai", "Hawa mein khushboo hai", "Subah abhi nayi hai", "Raasta khaali hai", "Phone silent pe hai", "Chhat pe sitaare hain", "Shaam gulaabi hai", "Purana gaana baj raha hai", "Train late hai", "Sadak geeli hai", "Diya abhi jal raha hai", "Dhoop halki si hai", "Parde hil rahe hain", "Coffee aadhi bachi hai", "Gali mein sannata hai", "Samandar shaant hai", "Baadal ghar laut rahe hain", "Kitaab khuli padi hai", "Mausam badal raha hai", "Aangan mein phool gire hain", "Ghadi dheere chal rahi hai", "Patang abhi hawa mein hai", "Deewar pe purani tasveer hai", "Pehli thand aayi hai", "Lamp ki roshni kam hai", "Sunday ki dopahar hai"];
@@ -367,12 +392,12 @@ function toggle(){
  try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();const dl=ac.createDelay(1),fb=ac.createGain(),cp=ac.createDynamicsCompressor();
   dl.delayTime.value=.33;fb.gain.value=.34;out.connect(cp);out.connect(dl);dl.connect(fb).connect(dl);fb.connect(cp);cp.connect(ac.destination)}
  }catch{$('tune').textContent='This browser cannot play the music.';return}
- on=!on;clearInterval(timer);
+ on=!on;clearInterval(timer);if(on)au.pause();
  if(on){ac.resume();out.gain.value=st.vol/100;at=0;tick();timer=setInterval(tick,120)}
  else{ac.suspend();for(const b of $('bars').children)b.style.height='12%'}
- for(const i of['play','heroPlay'])$(i).textContent=on?'Pause the music':'Play the music'}
-$('play').onclick=$('heroPlay').onclick=toggle;
-$('vol').value=st.vol;$('vol').oninput=e=>{st.vol=+e.target.value;if(out)out.gain.value=st.vol/100;store.set('pink-state',st)};
+ $('play').textContent=on?'Pause the soft melody':'Play a soft melody'}
+$('play').onclick=toggle;
+$('vol').value=st.vol;$('vol').oninput=e=>{st.vol=+e.target.value;au.volume=st.vol/100;if(out)out.gain.value=st.vol/100;store.set('pink-state',st)};
 
 // Blossom tree and drifting petals
 const rnd=(i,n)=>((Math.sin(i*127.1+n*311.7)*43758.5)%1+1)%1,pk=['#d9447d','#f06a98','#ff9dbc','#ffc9d9','#fff0f4'];
