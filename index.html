@@ -160,6 +160,16 @@ footer{background:#560d33;color:#ffe3ec}
 </main>
 <div class="silk"></div>
 <footer class="band"><div class="in"><h2>Pink hour</h2><p style="margin-top:12px;max-width:60ch">Every poem and quote here was written for this site by Ud. The songs are openly licensed recordings from Wikimedia Commons, credited beside the player.</p></div></footer>
+<style>
+body{padding-bottom:68px}
+#bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:12px;align-items:center;padding:10px max(5vw,16px);background:#560d33;color:#ffe3ec;border-top:3px solid #ff9dbb}
+#bar button{flex:none;min-width:92px;background:#ff9dbb;border-color:#ff9dbb;color:#560d33;font-weight:700}
+#bar span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#bar label{flex:none;display:flex;gap:10px;align-items:center;font-weight:400}
+#bar select{font:inherit;font-size:16px;height:44px;padding:0 10px;border:1.5px solid #ff9dbb;border-radius:8px;background:#fff5f8;color:#560d33}
+@media(max-width:560px){#bar label b{display:none}}
+</style>
+<div id="bar" role="region" aria-label="Music player"><button id="barPlay" type="button">Play</button><span id="barName"></span><label for="barMood"><b>Mood</b><select id="barMood"></select></label></div>
 
 <script>
 {
@@ -288,14 +298,20 @@ function load(i,go){const L=SONGS[songMood];si=(i+L.length)%L.length;const [n,by
  $('sErr').hidden=true;$('sName').textContent=n;$('sBy').textContent=by+', '+k.toLowerCase();$('tA').textContent='0:00';$('tB').textContent=clock(len);$('seek').value=0;
  au.src='https://upload.wikimedia.org/wikipedia/commons/'+f;
  [...$('sList').children].forEach((b,j)=>b.setAttribute('aria-current',j===si));if(go)playSong()}
-function playSong(){if(on)toggle();au.volume=st.vol/100;au.play().catch(e=>{if(e.name!=='AbortError')noSong()})}
-function noSong(){$('sErr').hidden=false;$('sErr').textContent='This song could not load here. Check your connection, or open the site at pink-hour-poems.vercel.app.'}
-function songs(){if(songMood===st.mood)return;const was=!au.paused;songMood=st.mood;
+let want=false;
+function playSong(){if(on)toggle();want=true;au.volume=st.vol/100;$('barName').textContent='Loading…';
+ au.play().then(()=>{want=false;labels()},e=>{if(e.name==='NotAllowedError'){want=false;labels()}else if(e.name!=='AbortError')noSong()})}
+function noSong(){if(!want)return;want=false;$('sErr').hidden=false;$('sErr').textContent='This song cannot load here, so a soft melody for your mood is playing instead.';if(!on)toggle();labels()}
+function songs(){if(songMood===st.mood)return;const was=!au.paused||on;if(on)toggle();songMood=st.mood;
  $('songText').textContent='You feel '+st.mood.toLowerCase()+'. Press play and the songs run one after another, right here on this page. Pick another mood and they change.';
- $('sList').replaceChildren(...SONGS[songMood].map(([n,by,k,len],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n+' · '+k+' · '+clock(len);b.onclick=()=>load(i,true);return b}));load(0,was)}
-$('sPlay').onclick=$('heroPlay').onclick=()=>au.paused?playSong():au.pause();
+ $('sList').replaceChildren(...SONGS[songMood].map(([n,by,k,len],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n+' · '+k+' · '+clock(len);b.onclick=()=>load(i,true);return b}));load(0,was);labels()}
+const playPause=()=>on?toggle():au.paused?playSong():au.pause();
+for(const i of['sPlay','heroPlay','barPlay'])$(i).onclick=playPause;
+function labels(){const go=on||!au.paused;$('sPlay').textContent=$('barPlay').textContent=go?'Pause':'Play';$('heroPlay').textContent=go?'Pause the music':'Play the music';
+ $('barName').textContent=on?'Soft melody':$('sName').textContent}
+$('barMood').innerHTML=Object.keys(MOOD).map(k=>`<option>${k}</option>`).join('');$('barMood').onchange=e=>{st.mood=e.target.value;st.q=0;show()};
 $('sPrev').onclick=()=>load(si-1,true);$('sNext').onclick=()=>load(si+1,true);au.onended=()=>load(si+1,true);
-au.onplay=au.onpause=()=>{$('sPlay').textContent=au.paused?'Play':'Pause';$('heroPlay').textContent=au.paused?'Play the music':'Pause the music'};
+au.onplay=au.onpause=labels;au.onerror=()=>{if(want)noSong()};
 const len=()=>isFinite(au.duration)&&au.duration||SONGS[songMood][si][3];
 au.ontimeupdate=()=>{$('tA').textContent=clock(au.currentTime);$('seek').value=au.currentTime/len()*1000};
 $('seek').oninput=e=>{if(au.readyState)au.currentTime=e.target.value/1000*len()};
@@ -351,7 +367,7 @@ function show(){
  $('title').textContent=name();$('text').textContent=poem();$('quote').textContent=quote();
  $('tune').textContent=m.m+'. Played on '+WORK[st.work][4]+'.';
  ['--s1','--s2','--sun'].forEach((v,i)=>$('hero').style.setProperty(v,m.c[i]));
- $('keep').textContent='Keep it';songs();if(hingMood!==st.mood)newHing();store.set('pink-state',st)}
+ $('barMood').value=st.mood;$('keep').textContent='Keep it';songs();if(hingMood!==st.mood)newHing();store.set('pink-state',st)}
 $('all').innerHTML=Object.entries(MOOD).flatMap(([k,m])=>m.q.map(q=>`<li>${q}<span>For when you feel ${k.toLowerCase()}</span></li>`)).join('');
 function drawKept(){$('none').hidden=kept.length>0;$('keptList').replaceChildren(...kept.map((k,i)=>{
  const d=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p'),r=document.createElement('div');
@@ -392,10 +408,10 @@ function toggle(){
  try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();const dl=ac.createDelay(1),fb=ac.createGain(),cp=ac.createDynamicsCompressor();
   dl.delayTime.value=.33;fb.gain.value=.34;out.connect(cp);out.connect(dl);dl.connect(fb).connect(dl);fb.connect(cp);cp.connect(ac.destination)}
  }catch{$('tune').textContent='This browser cannot play the music.';return}
- on=!on;clearInterval(timer);if(on)au.pause();
+ on=!on;clearInterval(timer);if(on){want=false;au.pause()}
  if(on){ac.resume();out.gain.value=st.vol/100;at=0;tick();timer=setInterval(tick,120)}
  else{ac.suspend();for(const b of $('bars').children)b.style.height='12%'}
- $('play').textContent=on?'Pause the soft melody':'Play a soft melody'}
+ $('play').textContent=on?'Pause the soft melody':'Play a soft melody';labels()}
 $('play').onclick=toggle;
 $('vol').value=st.vol;$('vol').oninput=e=>{st.vol=+e.target.value;au.volume=st.vol/100;if(out)out.gain.value=st.vol/100;store.set('pink-state',st)};
 
