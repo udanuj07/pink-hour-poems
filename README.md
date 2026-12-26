@@ -7,6 +7,8 @@ A poetry website. Pick a mood, a profession and a kind of love, and it shows a m
 - A built-in song player with 60 openly licensed tracks, 10 for each mood
 - 72 real-life Hinglish quotes, 12 for each mood
 - 52,020 more Hinglish quotes, mixed from original lines
+- New Year wishes for Shivam Sharma and for the Doctor Duo
+- Share on WhatsApp
 - Copy a poem, add a name, and keep favourites (saved in your own browser)
 
 ## Run it
