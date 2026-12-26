@@ -130,16 +130,17 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 .ny a.b,.sheet a.b{display:inline-flex;align-items:center;min-height:44px;padding:7px 18px;border:1.5px solid currentColor;border-radius:99px;text-decoration:none}
 #new-year{background:#22304f;color:#fff}#new-year blockquote{background:#a8def7;color:#22304f}#new-year button{border-color:#fff}#new-year button:hover{background:#3b4f7d}
 #doctor-duo{background:#ff9dbb;color:#560d33}#doctor-duo blockquote{background:#fff5f8}#doctor-duo button{border-color:#560d33}#doctor-duo button:hover{background:#ffc4d6}
+.ny button.main{background:#c9184a!important;border-color:#c9184a!important;color:#fff}.ny small{display:block;margin-top:12px;font-size:14px}
 #doctor-duo svg{order:2}
 @media(max-width:760px){.ny .in{grid-template-columns:minmax(0,1fr)}#doctor-duo svg{order:0}}
 </style>
 <section class="band ny" id="new-year"><div class="in">
 <svg viewBox="0 0 520 400" role="img" aria-label="Fireworks above a lake at midnight"><g id="fire"></g><path fill="#3b4f7d" d="M0 330Q110 270 230 318T520 290V400H0z"/><path fill="#4fb4e0" d="M0 352Q260 326 520 352V400H0z"/><path stroke="#ff9dbb" stroke-width="4" stroke-linecap="round" d="M90 368h90M230 380h120M390 366h70"/><path stroke="#f2b84b" stroke-width="4" stroke-linecap="round" d="M190 368h50M330 366h36"/></svg>
-<div><p id="nyCount"></p><h2>Happy New Year, Shivam Sharma</h2><p class="w" id="w0"></p><blockquote id="q0"></blockquote><div class="row"><button type="button" id="n0">Another quote</button><button type="button" id="c0">Copy wish</button><a class="b" id="s0" target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a></div></div>
+<div><p id="nyCount"></p><h2>Happy New Year, Shivam Sharma</h2><p class="w" id="w0"></p><blockquote id="q0"></blockquote><div class="row"><button class="main" type="button" id="p0">Play the song</button><button type="button" id="n0">Another quote</button><button type="button" id="c0">Copy wish</button><a class="b" id="s0" target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a></div><small>Song: Auld Lang Syne, the New Year classic</small></div>
 </div></section>
 <section class="band ny" id="doctor-duo"><div class="in">
 <svg viewBox="0 0 520 400" role="img" aria-label="Two stethoscopes joined in the shape of a heart"><circle cx="260" cy="200" r="178" fill="#ffd9e5"/><path fill="none" stroke="#22304f" stroke-width="13" stroke-linecap="round" d="M260 330C130 250 96 176 140 122Q196 70 260 142"/><path fill="none" stroke="#c9184a" stroke-width="13" stroke-linecap="round" d="M260 330C390 250 424 176 380 122Q324 70 260 142"/><path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M160 212h48l16-34 24 66 22-48 12 16h78"/><circle cx="234" cy="334" r="25" fill="#22304f"/><circle cx="234" cy="334" r="14" fill="#a8def7"/><circle cx="286" cy="334" r="25" fill="#c9184a"/><circle cx="286" cy="334" r="14" fill="#fff5f8"/><path fill="none" stroke="#22304f" stroke-width="8" stroke-linecap="round" d="M140 122L112 76M140 122L84 108"/><path fill="none" stroke="#c9184a" stroke-width="8" stroke-linecap="round" d="M380 122l28-46M380 122l56-14"/><g fill="#560d33"><circle cx="110" cy="72" r="8"/><circle cx="79" cy="107" r="8"/><circle cx="410" cy="72" r="8"/><circle cx="441" cy="107" r="8"/></g></svg>
-<div><h2>Happy New Year, Doctor Duo</h2><p class="w" id="w1"></p><blockquote id="q1"></blockquote><div class="row"><button type="button" id="n1">Another quote</button><button type="button" id="c1">Copy wish</button><a class="b" id="s1" target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a></div></div>
+<div><h2>Happy New Year, Doctor Duo</h2><p class="w" id="w1"></p><blockquote id="q1"></blockquote><div class="row"><button class="main" type="button" id="p1">Play the song</button><button type="button" id="n1">Another quote</button><button type="button" id="c1">Copy wish</button><a class="b" id="s1" target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a></div><small>Song: Heartwarming, by Kevin MacLeod</small></div>
 </div></section>
 <style>
 .hs{display:inline-block;padding:9px 22px;margin:8px 0 0 6px;border:1.5px solid #560d33;border-radius:99px;text-decoration:none;font-weight:700}
@@ -378,38 +379,44 @@ Dreamy:[
 ["Dream Catcher",KM,"Slow and wide",377,B3,"6/67","Kevin MacLeod - Dream Catcher (cc-by) (incompetech).ogg"],
 ["Crinoline Dreams",KM,"Gentle instrumental",246,B3,"a/ae","Crinoline Dreams (ISRC USUAN1700073).mp3"],
 ["City of Dreams",AL,"Dreamy tune",190,B3,"3/36","City of dreams (Antti Luode).mp3"]]};
+// One song for each New Year section
+const NYS=[["Auld Lang Syne","United States Marine Band","New Year song",139,PD,"4/46","\"Auld Lang Syne\" performed by the United States Marine Band.mp3"],
+["Heartwarming",KM,"Doctor Duo's song",72,B3,"2/26","Heartwarming (ISRC USUAN1100207).mp3"]];
 // Files that are not mp3 already have an mp3 copy, which plays on every phone.
 const enc=f=>encodeURIComponent(f.replace(/ /g,'_')).replace(/[()]/g,c=>c==='('?'%28':'%29');
 // Mp3 files also have a smaller ogg copy, used where the browser can play it, so songs start faster.
 const small=!!document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"');
 const path=(d,f,full)=>/mp3$/.test(f)?small&&!full?'transcoded/'+d+'/'+enc(f)+'/'+enc(f)+'.ogg':d+'/'+enc(f):'transcoded/'+d+'/'+enc(f)+'/'+enc(f)+'.mp3';
-const au=$('au'),clock=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');let songMood='',si=0;
-function load(i,go){const L=SONGS[songMood];si=(i+L.length)%L.length;const [n,by,k,len,,d,f]=L[si];
+const au=$('au'),clock=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');let songMood='',si=0,cur=null;
+function ready(song,loop){cur=song;au.loop=loop;const [n,by,k,len,,d,f]=song;
  $('sErr').hidden=true;$('sName').textContent=n;$('sBy').textContent=by+' · '+k;$('tA').textContent='0:00';$('tB').textContent=clock(len);$('seek').value=0;
- au.src='https://upload.wikimedia.org/wikipedia/commons/'+path(d,f);full=false;
+ au.src='https://upload.wikimedia.org/wikipedia/commons/'+path(d,f);full=false;}
+function load(i,go){const L=SONGS[songMood];si=(i+L.length)%L.length;ready(L[si],false);
  [...$('sList').children].forEach((b,j)=>{b.setAttribute('aria-current',j===si);if(j===si)$('sList').scrollTop=b.offsetTop-$('sList').offsetTop-60});if(go)playSong()}
 let want=false,full=false;
 function playSong(){if(on)toggle();want=true;au.volume=st.vol/100;$('barName').textContent='Loading…';
  au.play().then(()=>{want=false;labels()},e=>{if(e.name==='NotAllowedError'){want=false;labels()}else if(e.name!=='AbortError')noSong()})}
-function noSong(){if(!want)return;const [,,,,,d,f]=SONGS[songMood][si];
+function noSong(){if(!want)return;const [,,,,,d,f]=cur;
  if(small&&!full&&/mp3$/.test(f)){full=true;au.src='https://upload.wikimedia.org/wikipedia/commons/'+path(d,f,true);playSong();return}
  want=false;$('sErr').hidden=false;$('sErr').textContent='This song cannot load here, so a soft melody for your mood is playing instead.';if(!on)toggle();labels()}
 function songs(){if(songMood===st.mood)return;const was=!au.paused||on;if(on)toggle();songMood=st.mood;
  $('songText').textContent='You feel '+st.mood.toLowerCase()+'. Press play and the songs run one after another, right here on this page. Pick another mood and they change.';
  $('sList').replaceChildren(...SONGS[songMood].map(([n,by,k,len],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n+' · '+k+' · '+clock(len);b.onclick=()=>load(i,true);return b}));load(0,was);labels()}
+for(const i of[0,1])$('p'+i).onclick=()=>{if(cur===NYS[i])return playPause();if(on)toggle();ready(NYS[i],true);for(const b of $('sList').children)b.setAttribute('aria-current',false);playSong()};
 const playPause=()=>on?toggle():au.paused?playSong():au.pause();
 for(const i of['sPlay','heroPlay','barPlay'])$(i).onclick=playPause;
 function labels(){const go=on||!au.paused;$('sPlay').textContent=$('barPlay').textContent=go?'Pause':'Play';$('heroPlay').textContent=go?'Pause the music':'Play the music';
- const wait=!au.paused&&au.readyState<3;$('barName').textContent=on?'Soft melody':(wait?'Loading ':'')+$('sName').textContent+(wait?'…':'');
+ const wait=!au.paused&&au.readyState<3;for(const i of[0,1])$('p'+i).textContent=go&&cur===NYS[i]?'Pause the song':'Play the song';
+ $('barName').textContent=on?'Soft melody':(wait?'Loading ':'')+$('sName').textContent+(wait?'…':'');
  if(!on)$('tA').textContent=wait?'Loading…':clock(au.currentTime)}
 $('barMood').innerHTML=Object.keys(MOOD).map(k=>`<option>${k}</option>`).join('');$('barMood').onchange=e=>{st.mood=e.target.value;st.q=Math.random()*3|0;newPoem();show()};
 $('sPrev').onclick=()=>load(si-1,true);$('sNext').onclick=()=>load(si+1,true);au.onended=()=>load(si+1,true);
 au.onplay=au.onpause=au.onplaying=au.onwaiting=au.oncanplay=labels;
-const len=()=>isFinite(au.duration)&&au.duration||SONGS[songMood][si][3];
+const len=()=>isFinite(au.duration)&&au.duration||cur[3];
 au.ontimeupdate=()=>{$('tA').textContent=clock(au.currentTime);$('seek').value=au.currentTime/len()*1000};
 $('seek').oninput=e=>{if(au.readyState)au.currentTime=e.target.value/1000*len()};
 const LIC={[B3]:'https://creativecommons.org/licenses/by/3.0/',[B4]:'https://creativecommons.org/licenses/by/4.0/',[S4]:'https://creativecommons.org/licenses/by-sa/4.0/'};
-$('credits').innerHTML=Object.values(SONGS).flat().map(([n,by,k,,l,d,f])=>`<li><a href="https://commons.wikimedia.org/wiki/File:${enc(f)}">${n}</a> (${k}) by ${by}, ${LIC[l]?`<a href="${LIC[l]}">${l}</a>`:l.toLowerCase()}</li>`).join('');
+$('credits').innerHTML=[...Object.values(SONGS).flat(),...NYS].map(([n,by,k,,l,d,f])=>`<li><a href="https://commons.wikimedia.org/wiki/File:${enc(f)}">${n}</a> (${k}) by ${by}, ${LIC[l]?`<a href="${LIC[l]}">${l}</a>`:l.toLowerCase()}</li>`).join('');
 
 // Hinglish quotes: one opening + one middle + one ending. 30 x 17 x 17 x 6 moods = 52,020 quotes.
 const OPEN=["Khidki pe baarish hai", "Chai abhi garam hai", "Raat thodi lambi hai", "Chaand aaj paas hai", "Sheher so raha hai", "Hawa mein khushboo hai", "Subah abhi nayi hai", "Raasta khaali hai", "Phone silent pe hai", "Chhat pe sitaare hain", "Shaam gulaabi hai", "Purana gaana baj raha hai", "Train late hai", "Sadak geeli hai", "Diya abhi jal raha hai", "Dhoop halki si hai", "Parde hil rahe hain", "Coffee aadhi bachi hai", "Gali mein sannata hai", "Samandar shaant hai", "Baadal ghar laut rahe hain", "Kitaab khuli padi hai", "Mausam badal raha hai", "Aangan mein phool gire hain", "Ghadi dheere chal rahi hai", "Patang abhi hawa mein hai", "Deewar pe purani tasveer hai", "Pehli thand aayi hai", "Lamp ki roshni kam hai", "Sunday ki dopahar hai"];
@@ -641,14 +648,16 @@ const WISH=[
 "t": "Happy New Year, Doctor Duo",
 "w": "Two white coats on a single hook,\ntwo cups of tea gone cold again,\ntwo pairs of hands that stay awake\nto stand between the world and pain.\n\nThis year, may someone care for you\nthe way you two have cared for all:\na whole night's sleep, a morning slow,\nand no one calling down the hall.",
 "q": [
-"One of you heals. Two of you make hope look easy.",
-"Do doctor, ek team, aur hazaaron duaayein.",
-"May your new year have short queues, long lunches and only good reports.",
-"Aap dono sabka khayal rakhte ho. Is saal koi aapka bhi rakhe.",
-"Behind many a safe journey home, there are two tired smiles like yours.",
-"Prescription for the year: hansi subah shaam, neend poori raat.",
-"Two stethoscopes, one rhythm: kindness.",
-"Naye saal mein emergency sirf mithai khatam hone ki ho."
+"You have held a thousand hands at their worst hour. May this year hold yours.",
+"Sabki dhadkan sunte sunte, is saal apne dil ki bhi sun lena.",
+"Somewhere tonight a family is laughing at dinner, because you two did not give up.",
+"Duniya raat ko chain se soti hai, kyunki aap dono jaagte ho.",
+"Medicine heals the body. The way you two say “don't worry” heals the rest.",
+"Naya saal aapko wahi de jo aap sabko dete ho: thodi si aur zindagi.",
+"The world counts your degrees. Your patients count the birthdays you gave them.",
+"Aapki fees bill mein likhi hoti hai, par asli kamaai logon ki duaon mein hai.",
+"One of you is the medicine, the other is the hope. Together you are the cure.",
+"May your phones stay quiet, your chai stay hot, and your own hearts be looked after."
 ]
 }
 ];
