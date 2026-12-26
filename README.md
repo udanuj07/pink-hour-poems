@@ -1,4 +1,4 @@
-# Pink hour
+# Pink hour by Anuj
 
 A poetry website. Pick a mood, a profession and a kind of love, and it shows a matching poem and quote and plays matching music.
 
